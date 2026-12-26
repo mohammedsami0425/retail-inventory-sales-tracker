@@ -49,9 +49,7 @@ SKU_NAMES = {
                                "Granola Bar", "Mint Candy Jar"],
 }
 
-STORE_AREAS = ["Kondapur", "Hitech City", "Banjara Hills", "Secunderabad", "Kukatpally",
-               "Dilsukhnagar", "Uppal", "Manikonda", "Begumpet", "Ameerpet",
-               "Madhapur", "LB Nagar", "Tolichowki", "Gachibowli", "Malkajgiri", "Attapur"]
+STORE_AREAS = [f"Area {chr(65 + i)}" for i in range(16)]  # generic, anonymised
 
 WASTAGE_REASONS_PERISHABLE = ["Expired / spoiled", "Damaged in handling", "Quality reject", "Temperature abuse"]
 WASTAGE_REASONS_SHELF = ["Damaged packaging", "Expired / spoiled", "Shrinkage / pilferage", "Quality reject"]

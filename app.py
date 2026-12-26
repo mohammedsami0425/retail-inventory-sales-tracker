@@ -40,7 +40,7 @@ inv["date"] = pd.to_datetime(inv["date"])
 
 # ------------------------------------------------------------------ sidebar
 st.sidebar.title("📦 Retail Tracker")
-st.sidebar.caption("Synthetic demo data — portfolio recreation of the VSK Excel/Power BI tracker workflow.")
+st.sidebar.caption("Real anonymised sales aggregates + synthetic inventory demo.")
 store_options = ["All stores"] + ds.stores["store_name"].tolist()
 sel_store = st.sidebar.selectbox("Store", store_options)
 sel_cats = st.sidebar.multiselect("Categories", sorted(ds.skus["category"].unique()),
@@ -63,9 +63,9 @@ f_skus = ds.skus[ds.skus["category"].isin(sel_cats)]
 
 # ------------------------------------------------------------------- header
 st.title("Real-Time Retail Inventory & Sales Analytics Tracker")
-st.info("**Synthetic demo data.** This dashboard recreates, with invented data, the tracker "
-        "workflow Mohammed Sami ran at VSK Services (45+ outlets, ERP → Excel/Power BI). "
-        "No company data is used; figures here are not real company results.")
+st.info("**First tab: real sales data, anonymised with the owner's permission** "
+        "(business unnamed per owner's condition, aggregates only). "
+        "Remaining tabs: synthetic inventory/wastage demo recreating the tracker workflow.")
 
 kpis = analytics.kpi_summary(f_sales, f_inv) if len(f_sales) else {}
 health = analytics.inventory_health(f_inv, f_sales, f_skus, ds.suppliers) if len(f_inv) else pd.DataFrame()
@@ -82,8 +82,56 @@ c5.metric("Stockout rate", f"{kpis.get('stockout_rate_pct', 0):.2f}%",
           f"{kpis.get('stockout_units', 0):,} units", delta_color="inverse")
 c6.metric("Reorder alerts", f"{len(alerts):,}")
 
-tab_sales, tab_waste, tab_inv, tab_stores = st.tabs(
-    ["📈 Sales", "🗑️ Wastage", "📦 Inventory health", "🏪 Stores & ABC"])
+tab_real, tab_sales, tab_waste, tab_inv, tab_stores = st.tabs(
+    ["🧾 Real sales data (anonymised)", "📈 Sales (synthetic)",
+     "🗑️ Wastage (synthetic)", "📦 Inventory health (synthetic)",
+     "🏪 Stores & ABC (synthetic)"])
+
+with tab_real:
+    agg_dir = Path(__file__).parent / "data" / "anonymised"
+    monthly = pd.read_csv(agg_dir / "monthly.csv")
+    outlet_m = pd.read_csv(agg_dir / "outlet_monthly.csv")
+    channel_m = pd.read_csv(agg_dir / "channel_monthly.csv")
+    weekday = pd.read_csv(agg_dir / "weekday.csv")
+    st.success("**Real data, anonymised with the owner's permission.** Six months of "
+               "order-summary exports from a multi-outlet retail/F&B business, "
+               "aggregated to monthly/outlet/channel level. The business and its "
+               "outlets are not named (owner's condition); no customer data is included.")
+    r1, r2, r3, r4 = st.columns(4)
+    r1.metric("Revenue (6 months)", f"₹{monthly['revenue_inr'].sum()/1e7:.2f} Cr")
+    r2.metric("Successful orders", f"{monthly['orders'].sum():,}")
+    r3.metric("Avg order value",
+              f"₹{monthly['revenue_inr'].sum()/monthly['orders'].sum():,.0f}")
+    r4.metric("Outlets", f"{outlet_m['outlet'].nunique()}")
+    fig = go.Figure()
+    fig.add_bar(x=monthly["month"], y=monthly["revenue_inr"] / 1e5,
+                name="Revenue (₹ lakh)", marker_color=NAVY)
+    fig.add_scatter(x=monthly["month"], y=monthly["avg_order_value_inr"],
+                    name="Avg order value (₹)", yaxis="y2",
+                    line=dict(color=YELLOW, width=3), mode="lines+markers")
+    fig.update_layout(title="Monthly revenue and average order value",
+                      yaxis=dict(title="₹ lakh"),
+                      yaxis2=dict(title="₹ / order", overlaying="y", side="right"),
+                      height=420, legend=dict(orientation="h", y=1.12))
+    st.plotly_chart(fig, use_container_width=True)
+    left, right = st.columns(2)
+    ch = channel_m.groupby("channel", as_index=False)["revenue_inr"].sum()
+    fig2 = px.pie(ch, names="channel", values="revenue_inr", hole=0.45,
+                  title="Revenue share by channel (6 months)",
+                  color_discrete_sequence=PALETTE)
+    left.plotly_chart(fig2, use_container_width=True)
+    out = outlet_m.groupby("outlet", as_index=False)["revenue_inr"].sum() \
+        .sort_values("revenue_inr")
+    fig3 = px.bar(out, x=out["revenue_inr"] / 1e7, y="outlet", orientation="h",
+                  title="Revenue by outlet, anonymised (₹ crore)",
+                  color_discrete_sequence=[TEAL])
+    fig3.update_layout(xaxis_title="₹ crore", yaxis_title="")
+    right.plotly_chart(fig3, use_container_width=True)
+    fig4 = px.bar(weekday, x="day", y="avg_orders_per_day",
+                  title="Average orders per day by weekday",
+                  color_discrete_sequence=[NAVY])
+    st.plotly_chart(fig4, use_container_width=True)
+    st.dataframe(monthly, use_container_width=True, hide_index=True)
 
 with tab_sales:
     trend = analytics.sales_trend(f_sales, "W").iloc[1:-1]  # drop partial first/last weeks
@@ -189,4 +237,4 @@ with tab_stores:
     st.dataframe(stores_tbl.round(2), use_container_width=True, hide_index=True)
 
 st.caption("Built by Mohammed Sami · Python · pandas · Plotly · Streamlit · openpyxl · "
-           "Synthetic data generated with a fixed seed — see README for the data model.")
+           "Real sales aggregates anonymised with owner permission; inventory tabs synthetic — see README.")

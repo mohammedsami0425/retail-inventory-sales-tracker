@@ -7,3 +7,6 @@ data/generated/
 *.xlsx
 .streamlit/secrets.toml
 .DS_Store
+
+# Raw business exports — never commit
+data/raw/

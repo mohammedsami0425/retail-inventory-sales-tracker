@@ -1,21 +1,44 @@
 # 📦 Real-Time Retail Inventory & Sales Analytics Tracker
 
-A working recreation — in Python, Streamlit and Excel — of the inventory &
-sales tracker workflow I ran as a Founder's Office Intern at **VSK Services
-Private Limited** (retail/F&B, 45+ outlets, Hyderabad): ERP data pulled into
-large trackers, Excel + Power BI dashboards, trend analysis for the founders,
-and a wastage-reduction programme where the **team** brought wastage down from
-**17% to 12%** (≈₹1.3 lakh/month saving, team output).
+The inventory & sales tracker workflow I ran as a Founder's Office Intern at
+**VSK Services Private Limited** (retail/F&B, Hyderabad), rebuilt in Python,
+Streamlit and Excel — now running on **real sales data** as well as a
+synthetic inventory demo.
 
-> ⚠️ **All data in this repo is synthetic.** Store names, SKUs, prices,
-> volumes and every figure on the dashboard are generated locally by a seeded
-> simulator. No company data, ERP exports or confidential information are
-> included, and the numbers here are **not** real company results. The
-> synthetic wastage curve (starting ≈16–17%, improving toward ≈12%) mirrors
-> the shape of the real improvement programme so the analytics can be
-> demonstrated honestly.
+> 🧾 **Real data, anonymised with the owner's permission.** The owner of a
+> multi-outlet retail/F&B business authorised use of six months of
+> order-summary exports (Jan–Jun 2026, 112,629 orders, 8 outlets) for this
+> project, on one condition: **the business is not named**. So outlets appear
+> as Outlet 01–08, channels as Aggregator A/B / Dine-in / Takeaway, and only
+> monthly/outlet/channel **aggregates** are committed
+> ([`data/anonymised/`](data/anonymised/)). Raw exports are gitignored and
+> never committed; customer personal data in the exports is never even read
+> by the loader. Inventory/wastage tabs remain a clearly labelled synthetic
+> demo, because the exports contain orders, not stock movements.
 
-![Dashboard — Sales](docs/screenshots/dashboard-sales.png)
+## Real-data insights (Jan–Jun 2026, anonymised aggregates)
+
+- **₹4.42 crore revenue, 108,085 successful orders**, average order value
+  ≈₹409 across 8 outlets.
+- **May was the peak month** (₹91.7 lakh, +26% vs April); June cooled to
+  ₹83.2 lakh (−9%). February was the softest month (₹59.4 lakh).
+- **Aggregators drive the business**: the two delivery aggregators together
+  are ≈85–87% of revenue every month; dine-in is ≈11–14%, takeaway ≈2%.
+  The aggregator split flipped mid-period (Aggregator B led in Jan, A led
+  Feb–Apr, B back on top May–Jun) — worth watching for commission leverage.
+- **Discounting runs 16–18% of gross** every month — the single biggest
+  lever below the revenue line.
+- **Cancellation rate crept up** from 2.68% (Jan) to 3.58% (Jun) as volumes
+  grew — a capacity/quality watch-out at peak.
+- **Outlet 01 is 38.6% of revenue** with a lower AOV (₹349 vs ₹445–476
+  elsewhere), consistent with an aggregator-heavy flagship; the other seven
+  outlets are a tight 5.9–10.4% band.
+- **Sunday is the biggest day** (≈757 orders/day vs ≈528 on Wednesdays,
+  +43%); evenings 7–11 PM are the peak window. Online payments are 86% of
+  revenue, card 10.5%, cash just 1.2%.
+
+![Dashboard — real anonymised sales data](docs/screenshots/dashboard-real-data.png)
+![Dashboard — Sales (synthetic)](docs/screenshots/dashboard-sales.png)
 ![Dashboard — Wastage](docs/screenshots/dashboard-wastage.png)
 
 ## What it does
@@ -33,9 +56,13 @@ and a wastage-reduction programme where the **team** brought wastage down from
   - Wastage % trend, by category and by reason
   - Sales trend + 4-week moving average, weekday seasonality
   - Store/SKU profitability, slow-mover (overstock) detection
-- **Streamlit dashboard** — KPI cards, store/category/date filters, Plotly
-  charts across Sales / Wastage / Inventory health / Stores & ABC tabs,
-  reorder-alert and slow-mover tables.
+- **Real-data loader + anonymiser** (`real_data.py`) — reads POS order-summary
+  exports, drops every personal/identifying column unread, maps outlets and
+  channels to generic labels, emits publishable aggregates + a formatted
+  Excel workbook. Identifier scan fails the build if a brand name slips in.
+- **Streamlit dashboard** — first tab is the real anonymised sales data;
+  remaining tabs are the synthetic inventory/wastage demo (KPI cards,
+  filters, Plotly charts, reorder-alert and slow-mover tables).
 - **Excel tracker export** — formatted workbook recreating the working
   tracker structure: KPI Dashboard, Live Inventory (conditional formatting:
   status pills, risk colour scale, low-cover highlights), Wastage,
@@ -74,7 +101,9 @@ streamlit run app.py                 # dashboard → http://localhost:8501
 PYTHONPATH=src python -m retail_tracker.cli kpis
 PYTHONPATH=src python -m retail_tracker.cli generate --out data/generated
 PYTHONPATH=src python -m retail_tracker.cli excel --out retail_tracker.xlsx
-pytest tests/ -q                     # 13 tests
+pytest tests/ -q                     # 16 tests
+# Rebuild anonymised aggregates from private raw exports (gitignored):
+PYTHONPATH=src python scripts/build_anonymised_aggregates.py --raw data/raw --out data/anonymised
 ```
 
 Options: `--seed`, `--stores`, `--days` on the CLI (e.g. `--stores 45` to
@@ -109,8 +138,10 @@ src/retail_tracker/
   data_generator.py                 seeded synthetic simulator
   analytics.py                      ABC, ROP/EOQ, risk, trends, KPIs
   excel_export.py                   formatted Excel tracker (openpyxl)
+  real_data.py                      real-export loader + anonymiser + aggregates
   cli.py                            generate / excel / kpis commands
-tests/test_analytics.py             13 pytest tests
+tests/                              16 pytest tests (analytics + anonymisation)
+data/anonymised/                    real-data aggregates (owner-permitted, anonymised)
 data/sample/                        small CSV samples
 docs/screenshots/                   dashboard + Excel screenshots
 scripts/screenshot_dashboard.py     Playwright screenshot helper
