@@ -1,0 +1,11 @@
+supplier_id,supplier_name,lead_time_days,reliability_pct,payment_terms_days
+SUP01,Synthetic Fresh Farms Co,6,90.2,15
+SUP02,Synthetic Dairy Distributors,5,89.5,30
+SUP03,Synthetic Bakery Wholesale,3,93.5,30
+SUP04,Synthetic Beverage Depot,6,90.6,15
+SUP05,Synthetic Staples Traders,3,95.7,30
+SUP06,Synthetic Frozen Foods Ltd,2,93.0,15
+SUP07,Synthetic Snack Distributors,6,97.6,7
+SUP08,Synthetic Ready Meals Kitchen,3,96.1,21
+SUP09,Synthetic General FMCG Supply,1,91.6,21
+SUP10,Synthetic Regional Wholesale Hub,3,97.6,7
