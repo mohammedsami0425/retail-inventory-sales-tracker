@@ -1,0 +1,5 @@
+channel,customers,orders,revenue_inr,aov_inr
+Dine-in,910,1335,644759.0,482.97
+Other,49,62,14078.0,227.06
+Takeaway,96,102,381726.0,3742.41
+Other (small cells suppressed),5,16,8114.0,507.12

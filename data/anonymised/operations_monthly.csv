@@ -1,0 +1,7 @@
+month,placed_orders,kot_coverage_pct,invoice_coverage_pct,group_tagged_pct,virtual_brand_pct,staff_assigned_pct,persons_recorded_pct,complimentary_orders,complimentary_value_inr,weekend_order_share_pct,peak_hour_orders_max,peak_hour_orders_avg,identified_customer_pct
+2026-01,17022,99.56,100.0,52.77,84.97,0.0,0.0,172,79819.0,31.85,108,61.55,2.73
+2026-02,15920,99.5,100.0,54.7,85.13,0.0,0.0,104,53064.0,33.11,86,63.57,2.14
+2026-03,17529,99.59,100.0,52.55,85.93,0.0,0.0,157,65743.0,34.6,102,68.94,1.75
+2026-04,18226,99.74,100.0,49.41,86.44,0.0,0.0,126,38386.0,30.19,92,76.07,1.1
+2026-05,22409,99.76,100.0,48.28,86.67,0.0,0.0,179,70787.0,38.77,237,85.84,0.76
+2026-06,21523,99.78,100.0,49.83,85.27,0.0,0.0,193,91370.0,32.39,155,81.97,0.27

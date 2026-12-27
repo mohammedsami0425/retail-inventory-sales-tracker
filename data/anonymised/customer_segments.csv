@@ -1,0 +1,8 @@
+segment,customers,orders,revenue_inr,median_recency_days,aov_inr,customer_share_pct,revenue_share_pct
+Hibernating,639,639,452916.0,144.0,708.79,61.38,43.19
+Potential,184,184,219711.0,62.0,1194.08,17.68,20.95
+At risk,122,292,152129.0,122.0,520.99,11.72,14.51
+Loyal,60,183,116636.0,61.0,637.36,5.76,11.12
+New,27,27,77770.0,16.0,2880.37,2.59,7.42
+Champions,7,49,21545.0,18.0,439.69,0.67,2.05
+Shared / high-frequency identity,2,141,7970.0,0.5,56.52,0.19,0.76

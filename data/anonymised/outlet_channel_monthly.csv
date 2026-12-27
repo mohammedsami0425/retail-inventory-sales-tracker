@@ -1,176 +1,176 @@
 month,outlet,channel,orders,revenue_inr
-2026-01,Outlet 01,Aggregator A,1870,664190.0
-2026-01,Outlet 01,Aggregator B,3094,1011456.0
-2026-01,Outlet 01,Dine-in,2240,756265.0
-2026-01,Outlet 01,Other,81,20233.0
-2026-01,Outlet 01,Takeaway,37,138573.0
-2026-01,Outlet 02,Aggregator A,721,323431.0
-2026-01,Outlet 02,Aggregator B,768,289167.0
-2026-01,Outlet 02,Dine-in,18,11415.0
-2026-01,Outlet 03,Aggregator A,625,268261.0
-2026-01,Outlet 03,Aggregator B,1070,453522.0
-2026-01,Outlet 03,Takeaway,3,2523.0
-2026-01,Outlet 04,Aggregator A,550,274080.0
-2026-01,Outlet 04,Aggregator B,816,360748.0
-2026-01,Outlet 04,Dine-in,28,17315.0
-2026-01,Outlet 04,Other,35,7353.0
-2026-01,Outlet 04,Takeaway,3,426.0
-2026-01,Outlet 05,Aggregator A,658,320198.0
-2026-01,Outlet 05,Aggregator B,751,346629.0
-2026-01,Outlet 05,Dine-in,4,1989.0
-2026-01,Outlet 06,Aggregator A,456,202553.0
-2026-01,Outlet 06,Aggregator B,593,318465.0
-2026-01,Outlet 06,Dine-in,24,15898.0
-2026-01,Outlet 07,Aggregator A,507,206560.0
-2026-01,Outlet 07,Aggregator B,551,201306.0
-2026-01,Outlet 07,Dine-in,6,3132.0
-2026-01,Outlet 08,Aggregator A,286,137444.0
-2026-01,Outlet 08,Aggregator B,575,226038.0
-2026-01,Outlet 08,Dine-in,23,10150.0
-2026-02,Outlet 01,Aggregator A,2427,813187.0
-2026-02,Outlet 01,Aggregator B,2946,907856.0
-2026-02,Outlet 01,Dine-in,2141,775480.0
-2026-02,Outlet 01,Other,15,3972.0
-2026-02,Outlet 01,Takeaway,32,89850.0
-2026-02,Outlet 02,Aggregator A,770,346167.0
-2026-02,Outlet 02,Aggregator B,687,242924.0
-2026-02,Outlet 02,Dine-in,23,10638.0
-2026-02,Outlet 03,Aggregator A,520,228622.0
-2026-02,Outlet 03,Aggregator B,840,339571.0
-2026-02,Outlet 03,Takeaway,1,1226.0
-2026-02,Outlet 04,Aggregator A,480,233918.0
-2026-02,Outlet 04,Aggregator B,611,252858.0
-2026-02,Outlet 04,Dine-in,18,10999.0
-2026-02,Outlet 04,Other,13,2428.0
-2026-02,Outlet 04,Takeaway,3,339.0
-2026-02,Outlet 05,Aggregator A,610,286413.0
-2026-02,Outlet 05,Aggregator B,542,222099.0
-2026-02,Outlet 05,Dine-in,14,3468.0
-2026-02,Outlet 06,Aggregator A,647,282961.0
-2026-02,Outlet 06,Aggregator B,435,206878.0
-2026-02,Outlet 06,Dine-in,2,260.0
-2026-02,Outlet 06,Other,1,294.0
-2026-02,Outlet 07,Aggregator A,445,193160.0
-2026-02,Outlet 07,Aggregator B,362,137750.0
-2026-02,Outlet 07,Dine-in,11,3897.0
-2026-02,Outlet 08,Aggregator A,357,179868.0
-2026-02,Outlet 08,Aggregator B,417,153228.0
-2026-02,Outlet 08,Dine-in,17,12190.0
-2026-03,Outlet 01,Aggregator A,3051,1021012.0
-2026-03,Outlet 01,Aggregator B,2636,823982.0
-2026-03,Outlet 01,Dine-in,2171,808119.0
-2026-03,Outlet 01,Other,10,1736.0
-2026-03,Outlet 01,Takeaway,46,132370.0
-2026-03,Outlet 02,Aggregator A,1001,504558.0
-2026-03,Outlet 02,Aggregator B,722,274652.0
-2026-03,Outlet 02,Dine-in,18,10612.0
-2026-03,Outlet 03,Aggregator A,596,306085.0
-2026-03,Outlet 03,Aggregator B,776,339107.0
-2026-03,Outlet 03,Takeaway,4,3236.0
-2026-03,Outlet 04,Aggregator A,628,325209.0
-2026-03,Outlet 04,Aggregator B,724,286597.0
-2026-03,Outlet 04,Dine-in,19,8026.0
-2026-03,Outlet 04,Other,7,1031.0
-2026-03,Outlet 05,Aggregator A,791,385238.0
-2026-03,Outlet 05,Aggregator B,599,272472.0
-2026-03,Outlet 05,Dine-in,8,2438.0
-2026-03,Outlet 06,Aggregator A,747,353140.0
-2026-03,Outlet 06,Aggregator B,467,231191.0
-2026-03,Outlet 06,Dine-in,1,1276.0
-2026-03,Outlet 07,Aggregator A,536,241725.0
-2026-03,Outlet 07,Aggregator B,448,182749.0
-2026-03,Outlet 07,Dine-in,16,8881.0
-2026-03,Outlet 07,Takeaway,1,177.0
-2026-03,Outlet 08,Aggregator A,353,171847.0
-2026-03,Outlet 08,Aggregator B,423,174740.0
-2026-03,Outlet 08,Dine-in,20,13459.0
-2026-04,Outlet 01,Aggregator A,3512,1064088.0
-2026-04,Outlet 01,Aggregator B,2490,871242.0
-2026-04,Outlet 01,Dine-in,2261,825074.0
-2026-04,Outlet 01,Takeaway,39,125327.0
-2026-04,Outlet 02,Aggregator A,870,458613.0
-2026-04,Outlet 02,Aggregator B,631,293019.0
-2026-04,Outlet 02,Dine-in,9,6991.0
-2026-04,Outlet 03,Aggregator A,459,236345.0
-2026-04,Outlet 03,Aggregator B,989,455970.0
-2026-04,Outlet 03,Takeaway,3,1219.0
-2026-04,Outlet 04,Aggregator A,623,313436.0
-2026-04,Outlet 04,Aggregator B,843,359525.0
-2026-04,Outlet 04,Dine-in,16,5219.0
-2026-04,Outlet 04,Other,1,258.0
-2026-04,Outlet 05,Aggregator A,702,371432.0
-2026-04,Outlet 05,Aggregator B,759,368610.0
-2026-04,Outlet 05,Dine-in,1,461.0
-2026-04,Outlet 06,Aggregator A,703,308516.0
-2026-04,Outlet 06,Aggregator B,577,297178.0
-2026-04,Outlet 06,Dine-in,1,146.0
-2026-04,Outlet 07,Aggregator A,589,270412.0
-2026-04,Outlet 07,Aggregator B,568,224021.0
-2026-04,Outlet 07,Dine-in,3,1463.0
-2026-04,Outlet 08,Aggregator A,344,163682.0
-2026-04,Outlet 08,Aggregator B,510,240010.0
-2026-04,Outlet 08,Dine-in,10,5668.0
-2026-05,Outlet 01,Aggregator A,3332,1033037.0
-2026-05,Outlet 01,Aggregator B,2919,1046468.0
-2026-05,Outlet 01,Dine-in,2621,926890.0
-2026-05,Outlet 01,Takeaway,39,147762.0
-2026-05,Outlet 02,Aggregator A,890,490358.0
-2026-05,Outlet 02,Aggregator B,1031,529288.0
-2026-05,Outlet 02,Dine-in,36,20741.0
-2026-05,Outlet 02,Other delivery,17,5343.0
-2026-05,Outlet 03,Aggregator A,611,293556.0
-2026-05,Outlet 03,Aggregator B,1496,721980.0
-2026-05,Outlet 03,Other delivery,19,5285.0
-2026-05,Outlet 03,Takeaway,9,4666.0
-2026-05,Outlet 04,Aggregator A,894,451913.0
-2026-05,Outlet 04,Aggregator B,1247,611493.0
-2026-05,Outlet 04,Dine-in,35,13799.0
-2026-05,Outlet 04,Other delivery,16,3481.0
-2026-05,Outlet 05,Aggregator A,881,430151.0
-2026-05,Outlet 05,Aggregator B,1046,508894.0
-2026-05,Outlet 05,Dine-in,24,8150.0
-2026-05,Outlet 05,Other delivery,20,4159.0
-2026-05,Outlet 06,Aggregator A,759,311448.0
-2026-05,Outlet 06,Aggregator B,873,446527.0
-2026-05,Outlet 06,Dine-in,11,4511.0
-2026-05,Outlet 06,Other delivery,13,3320.0
-2026-05,Outlet 07,Aggregator A,653,279838.0
-2026-05,Outlet 07,Aggregator B,732,303178.0
-2026-05,Outlet 07,Dine-in,4,1800.0
-2026-05,Outlet 07,Other delivery,10,2599.0
-2026-05,Outlet 08,Aggregator A,428,200556.0
-2026-05,Outlet 08,Aggregator B,711,342668.0
-2026-05,Outlet 08,Dine-in,23,15757.0
-2026-05,Outlet 08,Other delivery,13,3216.0
-2026-06,Outlet 01,Aggregator A,3438,1047185.0
-2026-06,Outlet 01,Aggregator B,2624,927342.0
-2026-06,Outlet 01,Dine-in,2813,949176.0
-2026-06,Outlet 01,Takeaway,31,118549.0
-2026-06,Outlet 02,Aggregator A,775,353468.0
-2026-06,Outlet 02,Aggregator B,802,416350.0
-2026-06,Outlet 02,Dine-in,41,16563.0
-2026-06,Outlet 02,Other delivery,27,8213.0
-2026-06,Outlet 03,Aggregator A,583,264228.0
-2026-06,Outlet 03,Aggregator B,1261,628026.0
-2026-06,Outlet 03,Other delivery,52,14994.0
-2026-06,Outlet 03,Takeaway,3,1617.0
-2026-06,Outlet 04,Aggregator A,812,349760.0
-2026-06,Outlet 04,Aggregator B,1126,538731.0
-2026-06,Outlet 04,Dine-in,40,13853.0
-2026-06,Outlet 04,Other delivery,63,18370.0
-2026-06,Outlet 05,Aggregator A,737,339731.0
-2026-06,Outlet 05,Aggregator B,908,446445.0
-2026-06,Outlet 05,Dine-in,6,1620.0
-2026-06,Outlet 05,Other delivery,37,10556.0
-2026-06,Outlet 06,Aggregator A,904,346212.0
-2026-06,Outlet 06,Aggregator B,729,397795.0
-2026-06,Outlet 06,Dine-in,8,7278.0
-2026-06,Outlet 06,Other delivery,22,6289.0
-2026-06,Outlet 07,Aggregator A,771,288071.0
-2026-06,Outlet 07,Aggregator B,572,243668.0
-2026-06,Outlet 07,Dine-in,9,5048.0
-2026-06,Outlet 07,Other delivery,20,4322.0
-2026-06,Outlet 08,Aggregator A,621,238144.0
-2026-06,Outlet 08,Aggregator B,671,297346.0
-2026-06,Outlet 08,Dine-in,23,11737.0
-2026-06,Outlet 08,Other delivery,31,8631.0
+2026-01,AS Rao Nagar,Aggregator A,550,274080.0
+2026-01,AS Rao Nagar,Aggregator B,816,360748.0
+2026-01,AS Rao Nagar,Dine-in,28,17315.0
+2026-01,AS Rao Nagar,Other,35,7353.0
+2026-01,AS Rao Nagar,Takeaway,3,426.0
+2026-01,Himayatnagar,Aggregator A,286,137444.0
+2026-01,Himayatnagar,Aggregator B,575,226038.0
+2026-01,Himayatnagar,Dine-in,23,10150.0
+2026-01,Jubilee Hills,Aggregator A,456,202553.0
+2026-01,Jubilee Hills,Aggregator B,593,318465.0
+2026-01,Jubilee Hills,Dine-in,24,15898.0
+2026-01,Kondapur,Aggregator A,1870,664190.0
+2026-01,Kondapur,Aggregator B,3094,1011456.0
+2026-01,Kondapur,Dine-in,2240,756265.0
+2026-01,Kondapur,Other,81,20233.0
+2026-01,Kondapur,Takeaway,37,138573.0
+2026-01,LB Nagar,Aggregator A,721,323431.0
+2026-01,LB Nagar,Aggregator B,768,289167.0
+2026-01,LB Nagar,Dine-in,18,11415.0
+2026-01,Manikonda,Aggregator A,625,268261.0
+2026-01,Manikonda,Aggregator B,1070,453522.0
+2026-01,Manikonda,Takeaway,3,2523.0
+2026-01,Nacharam,Aggregator A,507,206560.0
+2026-01,Nacharam,Aggregator B,551,201306.0
+2026-01,Nacharam,Dine-in,6,3132.0
+2026-01,Nizampet,Aggregator A,658,320198.0
+2026-01,Nizampet,Aggregator B,751,346629.0
+2026-01,Nizampet,Dine-in,4,1989.0
+2026-02,AS Rao Nagar,Aggregator A,480,233918.0
+2026-02,AS Rao Nagar,Aggregator B,611,252858.0
+2026-02,AS Rao Nagar,Dine-in,18,10999.0
+2026-02,AS Rao Nagar,Other,13,2428.0
+2026-02,AS Rao Nagar,Takeaway,3,339.0
+2026-02,Himayatnagar,Aggregator A,357,179868.0
+2026-02,Himayatnagar,Aggregator B,417,153228.0
+2026-02,Himayatnagar,Dine-in,17,12190.0
+2026-02,Jubilee Hills,Aggregator A,647,282961.0
+2026-02,Jubilee Hills,Aggregator B,435,206878.0
+2026-02,Jubilee Hills,Dine-in,2,260.0
+2026-02,Jubilee Hills,Other,1,294.0
+2026-02,Kondapur,Aggregator A,2427,813187.0
+2026-02,Kondapur,Aggregator B,2946,907856.0
+2026-02,Kondapur,Dine-in,2141,775480.0
+2026-02,Kondapur,Other,15,3972.0
+2026-02,Kondapur,Takeaway,32,89850.0
+2026-02,LB Nagar,Aggregator A,770,346167.0
+2026-02,LB Nagar,Aggregator B,687,242924.0
+2026-02,LB Nagar,Dine-in,23,10638.0
+2026-02,Manikonda,Aggregator A,520,228622.0
+2026-02,Manikonda,Aggregator B,840,339571.0
+2026-02,Manikonda,Takeaway,1,1226.0
+2026-02,Nacharam,Aggregator A,445,193160.0
+2026-02,Nacharam,Aggregator B,362,137750.0
+2026-02,Nacharam,Dine-in,11,3897.0
+2026-02,Nizampet,Aggregator A,610,286413.0
+2026-02,Nizampet,Aggregator B,542,222099.0
+2026-02,Nizampet,Dine-in,14,3468.0
+2026-03,AS Rao Nagar,Aggregator A,628,325209.0
+2026-03,AS Rao Nagar,Aggregator B,724,286597.0
+2026-03,AS Rao Nagar,Dine-in,19,8026.0
+2026-03,AS Rao Nagar,Other,7,1031.0
+2026-03,Himayatnagar,Aggregator A,353,171847.0
+2026-03,Himayatnagar,Aggregator B,423,174740.0
+2026-03,Himayatnagar,Dine-in,20,13459.0
+2026-03,Jubilee Hills,Aggregator A,747,353140.0
+2026-03,Jubilee Hills,Aggregator B,467,231191.0
+2026-03,Jubilee Hills,Dine-in,1,1276.0
+2026-03,Kondapur,Aggregator A,3051,1021012.0
+2026-03,Kondapur,Aggregator B,2636,823982.0
+2026-03,Kondapur,Dine-in,2171,808119.0
+2026-03,Kondapur,Other,10,1736.0
+2026-03,Kondapur,Takeaway,46,132370.0
+2026-03,LB Nagar,Aggregator A,1001,504558.0
+2026-03,LB Nagar,Aggregator B,722,274652.0
+2026-03,LB Nagar,Dine-in,18,10612.0
+2026-03,Manikonda,Aggregator A,596,306085.0
+2026-03,Manikonda,Aggregator B,776,339107.0
+2026-03,Manikonda,Takeaway,4,3236.0
+2026-03,Nacharam,Aggregator A,536,241725.0
+2026-03,Nacharam,Aggregator B,448,182749.0
+2026-03,Nacharam,Dine-in,16,8881.0
+2026-03,Nacharam,Takeaway,1,177.0
+2026-03,Nizampet,Aggregator A,791,385238.0
+2026-03,Nizampet,Aggregator B,599,272472.0
+2026-03,Nizampet,Dine-in,8,2438.0
+2026-04,AS Rao Nagar,Aggregator A,623,313436.0
+2026-04,AS Rao Nagar,Aggregator B,843,359525.0
+2026-04,AS Rao Nagar,Dine-in,16,5219.0
+2026-04,AS Rao Nagar,Other,1,258.0
+2026-04,Himayatnagar,Aggregator A,344,163682.0
+2026-04,Himayatnagar,Aggregator B,510,240010.0
+2026-04,Himayatnagar,Dine-in,10,5668.0
+2026-04,Jubilee Hills,Aggregator A,703,308516.0
+2026-04,Jubilee Hills,Aggregator B,577,297178.0
+2026-04,Jubilee Hills,Dine-in,1,146.0
+2026-04,Kondapur,Aggregator A,3512,1064088.0
+2026-04,Kondapur,Aggregator B,2490,871242.0
+2026-04,Kondapur,Dine-in,2261,825074.0
+2026-04,Kondapur,Takeaway,39,125327.0
+2026-04,LB Nagar,Aggregator A,870,458613.0
+2026-04,LB Nagar,Aggregator B,631,293019.0
+2026-04,LB Nagar,Dine-in,9,6991.0
+2026-04,Manikonda,Aggregator A,459,236345.0
+2026-04,Manikonda,Aggregator B,989,455970.0
+2026-04,Manikonda,Takeaway,3,1219.0
+2026-04,Nacharam,Aggregator A,589,270412.0
+2026-04,Nacharam,Aggregator B,568,224021.0
+2026-04,Nacharam,Dine-in,3,1463.0
+2026-04,Nizampet,Aggregator A,702,371432.0
+2026-04,Nizampet,Aggregator B,759,368610.0
+2026-04,Nizampet,Dine-in,1,461.0
+2026-05,AS Rao Nagar,Aggregator A,894,451913.0
+2026-05,AS Rao Nagar,Aggregator B,1247,611493.0
+2026-05,AS Rao Nagar,Dine-in,35,13799.0
+2026-05,AS Rao Nagar,Other delivery,16,3481.0
+2026-05,Himayatnagar,Aggregator A,428,200556.0
+2026-05,Himayatnagar,Aggregator B,711,342668.0
+2026-05,Himayatnagar,Dine-in,23,15757.0
+2026-05,Himayatnagar,Other delivery,13,3216.0
+2026-05,Jubilee Hills,Aggregator A,759,311448.0
+2026-05,Jubilee Hills,Aggregator B,873,446527.0
+2026-05,Jubilee Hills,Dine-in,11,4511.0
+2026-05,Jubilee Hills,Other delivery,13,3320.0
+2026-05,Kondapur,Aggregator A,3332,1033037.0
+2026-05,Kondapur,Aggregator B,2919,1046468.0
+2026-05,Kondapur,Dine-in,2621,926890.0
+2026-05,Kondapur,Takeaway,39,147762.0
+2026-05,LB Nagar,Aggregator A,890,490358.0
+2026-05,LB Nagar,Aggregator B,1031,529288.0
+2026-05,LB Nagar,Dine-in,36,20741.0
+2026-05,LB Nagar,Other delivery,17,5343.0
+2026-05,Manikonda,Aggregator A,611,293556.0
+2026-05,Manikonda,Aggregator B,1496,721980.0
+2026-05,Manikonda,Other delivery,19,5285.0
+2026-05,Manikonda,Takeaway,9,4666.0
+2026-05,Nacharam,Aggregator A,653,279838.0
+2026-05,Nacharam,Aggregator B,732,303178.0
+2026-05,Nacharam,Dine-in,4,1800.0
+2026-05,Nacharam,Other delivery,10,2599.0
+2026-05,Nizampet,Aggregator A,881,430151.0
+2026-05,Nizampet,Aggregator B,1046,508894.0
+2026-05,Nizampet,Dine-in,24,8150.0
+2026-05,Nizampet,Other delivery,20,4159.0
+2026-06,AS Rao Nagar,Aggregator A,812,349760.0
+2026-06,AS Rao Nagar,Aggregator B,1126,538731.0
+2026-06,AS Rao Nagar,Dine-in,40,13853.0
+2026-06,AS Rao Nagar,Other delivery,63,18370.0
+2026-06,Himayatnagar,Aggregator A,621,238144.0
+2026-06,Himayatnagar,Aggregator B,671,297346.0
+2026-06,Himayatnagar,Dine-in,23,11737.0
+2026-06,Himayatnagar,Other delivery,31,8631.0
+2026-06,Jubilee Hills,Aggregator A,904,346212.0
+2026-06,Jubilee Hills,Aggregator B,729,397795.0
+2026-06,Jubilee Hills,Dine-in,8,7278.0
+2026-06,Jubilee Hills,Other delivery,22,6289.0
+2026-06,Kondapur,Aggregator A,3438,1047185.0
+2026-06,Kondapur,Aggregator B,2624,927342.0
+2026-06,Kondapur,Dine-in,2813,949176.0
+2026-06,Kondapur,Takeaway,31,118549.0
+2026-06,LB Nagar,Aggregator A,775,353468.0
+2026-06,LB Nagar,Aggregator B,802,416350.0
+2026-06,LB Nagar,Dine-in,41,16563.0
+2026-06,LB Nagar,Other delivery,27,8213.0
+2026-06,Manikonda,Aggregator A,583,264228.0
+2026-06,Manikonda,Aggregator B,1261,628026.0
+2026-06,Manikonda,Other delivery,52,14994.0
+2026-06,Manikonda,Takeaway,3,1617.0
+2026-06,Nacharam,Aggregator A,771,288071.0
+2026-06,Nacharam,Aggregator B,572,243668.0
+2026-06,Nacharam,Dine-in,9,5048.0
+2026-06,Nacharam,Other delivery,20,4322.0
+2026-06,Nizampet,Aggregator A,737,339731.0
+2026-06,Nizampet,Aggregator B,908,446445.0
+2026-06,Nizampet,Dine-in,6,1620.0
+2026-06,Nizampet,Other delivery,37,10556.0

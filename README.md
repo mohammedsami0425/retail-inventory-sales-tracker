@@ -25,11 +25,30 @@ forecast.
   buying proportional revenue.
 - **Cancellations climbed 2.7% → 3.6%** as volumes grew. Worst channel
   "Other" at 10.9%; worst outlet 6.9% vs best 2.2%.
-- **Outlet 01 alone is 38.6% of revenue** at AOV ₹349 vs ₹409 network — a
+- **Kondapur alone is 38.6% of revenue** at AOV ₹349 vs ₹409 network — a
   volume engine, not a basket engine. The other seven outlets sit in a
   tight 5.9–10.4% band.
+- **Kondapur is the hotspot: 45.3% of all orders** (48,916) at ₹349 AOV,
+  and the top 5 areas hold 80.9% of demand. Jubilee Hills grew fastest
+  (+55.0% Jan → Jun), Nizampet carries the richest basket (₹476 AOV), and
+  Himayatnagar is the cancellation hotspot at 6.9% of placed orders.
 - **46.4% of orders land 7–11 PM**; Sunday demand index 127 vs Wednesday
   88. Online payments are 86% of revenue, card 10.5%, cash 1.2%.
+- **Customer identity is captured on only 1.4% of successful orders**
+  (1,515 orders, 1,041 identified customers, mostly dine-in/takeaway).
+  Within that sample: repeat rate 18.4%, repeat customers drive 28.4% of
+  identified revenue, 81.7% order exactly once, and month-1 cohort
+  retention averages ~6% — demand is re-acquired monthly, not compounded.
+  73% of identified customers sit in at-risk/hibernating RFM segments.
+- **Order economics:** discounts are the largest leakage; container
+  charges add ~₹18.5/order, tax ~4.3% of gross, net realisation ~91.5%
+  of gross. 32% of orders are under ₹200; only 1% exceed ₹1,500.
+- **79% of cancellations have no recorded reason**; of the recorded
+  ones, item/stock unavailability is the largest category (11.8% of all
+  cancellations). Complimentary orders: 931 orders, ~₹4.0 lakh value.
+- **Field coverage is a finding:** staff assignment and party size are
+  never recorded (0%), customer locality ~0%, KOT coverage 99.7%,
+  virtual-brand tagging 85.8%, group tagging 51%.
 
 ## Dashboard
 
@@ -46,6 +65,16 @@ channels — KPIs, charts and insights recompute live):
   leakage by channel, payment donut.
 - **Outlet performance** — revenue share bars, volume-vs-basket quadrant
   (bubble = revenue, colour = cancellation %), outlet scorecard table.
+- **Customer intelligence** — identified-customer KPIs, cohort retention
+  heatmap, order-frequency distribution, RFM segment scorecard,
+  channel/area identity capture (small cells suppressed).
+- **Order economics & operations** — gross-to-net money stack, basket
+  bands, cancellation-reason categories, virtual-brand mix, operations
+  scorecard (peak load, complimentary, weekend weight) and field-coverage
+  audit.
+- **Area intelligence — hotspots** — orders by area ranked with share
+  labels, channel mix by area, top-5 hotspot trend, area × weekday heatmap,
+  area scorecard (Hotspot/Steady/Long-tail) and computed area insights.
 - **Demand patterns** — weekday × hour orders heatmap, weekday demand index.
 - **Trend forecast** — linear projection of revenue/orders/AOV for the next
   quarter with residual confidence band and forecast scorecard.
@@ -58,19 +87,24 @@ channels — KPIs, charts and insights recompute live):
 POS order-summary exports (private, gitignored)
         │  loader reads whitelisted columns only
         ▼
-Anonymiser — outlets → Outlet 01..08, channels → Aggregator A/B, Dine-in…
-        │  personal/identifying columns never read
+Anonymiser — outlets shown by area name, channels → Aggregator A/B…,
+        │  brands → Brand A/B…, customer identity → salted hash (memory only)
         ▼
 Aggregate tables (data/anonymised/) ──► Streamlit dashboard (Plotly)
         │                               Excel tracker export (openpyxl)
         └────────────────────────────► CLI KPIs (JSON)
 ```
 
-Aggregate tables: `monthly`, `outlet_monthly`, `channel_monthly`,
-`payment_monthly`, `outlet_channel_monthly`, `daily`, `weekday`, `hourly`,
-`weekday_hour` — including cancellation and discount depth by outlet and
-channel. An identifier scan fails the build if a brand/business identifier
-reaches an aggregate.
+Aggregate tables (29): monthly/outlet/channel/payment/area mixes, daily,
+weekday, hourly and weekday×hour demand, order economics, status value,
+cancellation reasons, virtual-brand mix, payment detail, order type,
+basket and discount bands, operations coverage, customer summary /
+frequency / monthly / cohorts / RFM segments / area / channel, and a
+field-coverage audit. Customer analytics are aggregates over a salted
+hash that never leaves the private pipeline; small customer cells
+(<20) are suppressed. An identifier scan fails the build if a
+brand/business identifier, phone-like number or customer hash reaches
+an aggregate.
 
 ## Quick start
 
@@ -104,6 +138,10 @@ PYTHONPATH=src python -m retail_tracker.cli aggregates --raw data/raw --out data
 | Concentration | Largest outlet revenue ÷ network revenue |
 | Demand index | Weekday avg orders/day ÷ weekly mean × 100 |
 | Forecast | Linear trend on monthly actuals, ±1 residual σ band |
+| Repeat rate | Identified customers with 2+ orders ÷ identified customers |
+| Cohort retention | % of a first-order-month cohort ordering again in month +k |
+| Net realisation | Net total ÷ gross, after discount/tax/charges |
+| Identified share | Successful orders with a valid customer identity ÷ all successful |
 
 ## Repo layout
 

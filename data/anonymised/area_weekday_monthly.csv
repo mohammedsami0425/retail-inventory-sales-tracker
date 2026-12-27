@@ -1,0 +1,337 @@
+month,area,day,orders,revenue_inr
+2026-01,AS Rao Nagar,Friday,208,91925.0
+2026-01,AS Rao Nagar,Monday,166,70711.0
+2026-01,AS Rao Nagar,Saturday,223,99733.0
+2026-01,AS Rao Nagar,Sunday,233,107890.0
+2026-01,AS Rao Nagar,Thursday,278,137584.0
+2026-01,AS Rao Nagar,Tuesday,165,79951.0
+2026-01,AS Rao Nagar,Wednesday,159,72128.0
+2026-01,Himayatnagar,Friday,131,58343.0
+2026-01,Himayatnagar,Monday,117,44448.0
+2026-01,Himayatnagar,Saturday,144,60671.0
+2026-01,Himayatnagar,Sunday,148,62829.0
+2026-01,Himayatnagar,Thursday,136,63497.0
+2026-01,Himayatnagar,Tuesday,100,37745.0
+2026-01,Himayatnagar,Wednesday,108,46099.0
+2026-01,Jubilee Hills,Friday,168,80973.0
+2026-01,Jubilee Hills,Monday,121,63519.0
+2026-01,Jubilee Hills,Saturday,184,93057.0
+2026-01,Jubilee Hills,Sunday,142,70357.0
+2026-01,Jubilee Hills,Thursday,210,112155.0
+2026-01,Jubilee Hills,Tuesday,114,54394.0
+2026-01,Jubilee Hills,Wednesday,134,62461.0
+2026-01,Kondapur,Friday,1191,414541.0
+2026-01,Kondapur,Monday,876,306053.0
+2026-01,Kondapur,Saturday,1341,444248.0
+2026-01,Kondapur,Sunday,1067,380752.0
+2026-01,Kondapur,Thursday,1206,481076.0
+2026-01,Kondapur,Tuesday,847,288831.0
+2026-01,Kondapur,Wednesday,794,275216.0
+2026-01,LB Nagar,Friday,222,89350.0
+2026-01,LB Nagar,Monday,169,71587.0
+2026-01,LB Nagar,Saturday,274,109911.0
+2026-01,LB Nagar,Sunday,206,83772.0
+2026-01,LB Nagar,Thursday,305,133671.0
+2026-01,LB Nagar,Tuesday,153,64483.0
+2026-01,LB Nagar,Wednesday,178,71239.0
+2026-01,Manikonda,Friday,272,119304.0
+2026-01,Manikonda,Monday,228,88387.0
+2026-01,Manikonda,Saturday,265,107296.0
+2026-01,Manikonda,Sunday,251,101434.0
+2026-01,Manikonda,Thursday,285,137961.0
+2026-01,Manikonda,Tuesday,194,83678.0
+2026-01,Manikonda,Wednesday,203,86246.0
+2026-01,Nacharam,Friday,143,54775.0
+2026-01,Nacharam,Monday,115,40307.0
+2026-01,Nacharam,Saturday,177,70269.0
+2026-01,Nacharam,Sunday,166,60348.0
+2026-01,Nacharam,Thursday,214,86156.0
+2026-01,Nacharam,Tuesday,131,53570.0
+2026-01,Nacharam,Wednesday,118,45573.0
+2026-01,Nizampet,Friday,238,108807.0
+2026-01,Nizampet,Monday,162,78137.0
+2026-01,Nizampet,Saturday,206,91449.0
+2026-01,Nizampet,Sunday,194,95059.0
+2026-01,Nizampet,Thursday,298,156445.0
+2026-01,Nizampet,Tuesday,130,63925.0
+2026-01,Nizampet,Wednesday,185,74994.0
+2026-02,AS Rao Nagar,Friday,173,79425.0
+2026-02,AS Rao Nagar,Monday,141,64134.0
+2026-02,AS Rao Nagar,Saturday,214,96423.0
+2026-02,AS Rao Nagar,Sunday,146,65000.0
+2026-02,AS Rao Nagar,Thursday,153,65971.0
+2026-02,AS Rao Nagar,Tuesday,146,71182.0
+2026-02,AS Rao Nagar,Wednesday,152,58407.0
+2026-02,Himayatnagar,Friday,137,67491.0
+2026-02,Himayatnagar,Monday,103,39291.0
+2026-02,Himayatnagar,Saturday,103,49821.0
+2026-02,Himayatnagar,Sunday,126,51328.0
+2026-02,Himayatnagar,Thursday,114,46605.0
+2026-02,Himayatnagar,Tuesday,117,49566.0
+2026-02,Himayatnagar,Wednesday,91,41184.0
+2026-02,Jubilee Hills,Friday,179,83532.0
+2026-02,Jubilee Hills,Monday,124,63883.0
+2026-02,Jubilee Hills,Saturday,183,80556.0
+2026-02,Jubilee Hills,Sunday,177,75434.0
+2026-02,Jubilee Hills,Thursday,148,59694.0
+2026-02,Jubilee Hills,Tuesday,138,62650.0
+2026-02,Jubilee Hills,Wednesday,136,64644.0
+2026-02,Kondapur,Friday,1137,397961.0
+2026-02,Kondapur,Monday,934,326741.0
+2026-02,Kondapur,Saturday,1394,452531.0
+2026-02,Kondapur,Sunday,1228,443698.0
+2026-02,Kondapur,Thursday,985,334396.0
+2026-02,Kondapur,Tuesday,909,304470.0
+2026-02,Kondapur,Wednesday,974,330548.0
+2026-02,LB Nagar,Friday,234,88009.0
+2026-02,LB Nagar,Monday,166,71657.0
+2026-02,LB Nagar,Saturday,250,102172.0
+2026-02,LB Nagar,Sunday,222,94378.0
+2026-02,LB Nagar,Thursday,181,75068.0
+2026-02,LB Nagar,Tuesday,211,88126.0
+2026-02,LB Nagar,Wednesday,216,80319.0
+2026-02,Manikonda,Friday,218,99607.0
+2026-02,Manikonda,Monday,174,75080.0
+2026-02,Manikonda,Saturday,232,94132.0
+2026-02,Manikonda,Sunday,206,81172.0
+2026-02,Manikonda,Thursday,169,65798.0
+2026-02,Manikonda,Tuesday,173,74107.0
+2026-02,Manikonda,Wednesday,189,79523.0
+2026-02,Nacharam,Friday,104,40997.0
+2026-02,Nacharam,Monday,124,54266.0
+2026-02,Nacharam,Saturday,124,54481.0
+2026-02,Nacharam,Sunday,140,50374.0
+2026-02,Nacharam,Thursday,116,49521.0
+2026-02,Nacharam,Tuesday,103,42979.0
+2026-02,Nacharam,Wednesday,107,42189.0
+2026-02,Nizampet,Friday,180,72822.0
+2026-02,Nizampet,Monday,163,66592.0
+2026-02,Nizampet,Saturday,161,77925.0
+2026-02,Nizampet,Sunday,188,80323.0
+2026-02,Nizampet,Thursday,154,70997.0
+2026-02,Nizampet,Tuesday,144,63094.0
+2026-02,Nizampet,Wednesday,176,80227.0
+2026-03,AS Rao Nagar,Friday,160,75432.0
+2026-03,AS Rao Nagar,Monday,189,82502.0
+2026-03,AS Rao Nagar,Saturday,212,100814.0
+2026-03,AS Rao Nagar,Sunday,268,123521.0
+2026-03,AS Rao Nagar,Thursday,193,83011.0
+2026-03,AS Rao Nagar,Tuesday,201,86608.0
+2026-03,AS Rao Nagar,Wednesday,155,68975.0
+2026-03,Himayatnagar,Friday,106,54403.0
+2026-03,Himayatnagar,Monday,133,59256.0
+2026-03,Himayatnagar,Saturday,90,44348.0
+2026-03,Himayatnagar,Sunday,158,67638.0
+2026-03,Himayatnagar,Thursday,76,34768.0
+2026-03,Himayatnagar,Tuesday,116,49585.0
+2026-03,Himayatnagar,Wednesday,117,50048.0
+2026-03,Jubilee Hills,Friday,140,75754.0
+2026-03,Jubilee Hills,Monday,165,79622.0
+2026-03,Jubilee Hills,Saturday,161,77854.0
+2026-03,Jubilee Hills,Sunday,228,106564.0
+2026-03,Jubilee Hills,Thursday,164,73371.0
+2026-03,Jubilee Hills,Tuesday,188,93031.0
+2026-03,Jubilee Hills,Wednesday,169,79411.0
+2026-03,Kondapur,Friday,962,331361.0
+2026-03,Kondapur,Monday,1173,441756.0
+2026-03,Kondapur,Saturday,1216,403532.0
+2026-03,Kondapur,Sunday,1584,553370.0
+2026-03,Kondapur,Thursday,996,365329.0
+2026-03,Kondapur,Tuesday,1118,380788.0
+2026-03,Kondapur,Wednesday,865,311083.0
+2026-03,LB Nagar,Friday,202,97702.0
+2026-03,LB Nagar,Monday,225,107103.0
+2026-03,LB Nagar,Saturday,245,111940.0
+2026-03,LB Nagar,Sunday,335,147533.0
+2026-03,LB Nagar,Thursday,225,95348.0
+2026-03,LB Nagar,Tuesday,284,135438.0
+2026-03,LB Nagar,Wednesday,225,94758.0
+2026-03,Manikonda,Friday,168,80403.0
+2026-03,Manikonda,Monday,221,104484.0
+2026-03,Manikonda,Saturday,197,90035.0
+2026-03,Manikonda,Sunday,292,131390.0
+2026-03,Manikonda,Thursday,163,79367.0
+2026-03,Manikonda,Tuesday,193,97563.0
+2026-03,Manikonda,Wednesday,142,65186.0
+2026-03,Nacharam,Friday,111,46079.0
+2026-03,Nacharam,Monday,152,57557.0
+2026-03,Nacharam,Saturday,138,63381.0
+2026-03,Nacharam,Sunday,213,93305.0
+2026-03,Nacharam,Thursday,109,48681.0
+2026-03,Nacharam,Tuesday,144,67207.0
+2026-03,Nacharam,Wednesday,134,57322.0
+2026-03,Nizampet,Friday,167,79579.0
+2026-03,Nizampet,Monday,216,105146.0
+2026-03,Nizampet,Saturday,178,80382.0
+2026-03,Nizampet,Sunday,304,139208.0
+2026-03,Nizampet,Thursday,164,76222.0
+2026-03,Nizampet,Tuesday,198,100032.0
+2026-03,Nizampet,Wednesday,171,79579.0
+2026-04,AS Rao Nagar,Friday,196,85660.0
+2026-04,AS Rao Nagar,Monday,171,71419.0
+2026-04,AS Rao Nagar,Saturday,215,103490.0
+2026-04,AS Rao Nagar,Sunday,241,108514.0
+2026-04,AS Rao Nagar,Thursday,235,111243.0
+2026-04,AS Rao Nagar,Tuesday,193,90817.0
+2026-04,AS Rao Nagar,Wednesday,232,107295.0
+2026-04,Himayatnagar,Friday,121,55507.0
+2026-04,Himayatnagar,Monday,109,47746.0
+2026-04,Himayatnagar,Saturday,109,53648.0
+2026-04,Himayatnagar,Sunday,144,69419.0
+2026-04,Himayatnagar,Thursday,105,47631.0
+2026-04,Himayatnagar,Tuesday,130,58743.0
+2026-04,Himayatnagar,Wednesday,146,76666.0
+2026-04,Jubilee Hills,Friday,177,87397.0
+2026-04,Jubilee Hills,Monday,162,73223.0
+2026-04,Jubilee Hills,Saturday,166,78066.0
+2026-04,Jubilee Hills,Sunday,208,89210.0
+2026-04,Jubilee Hills,Thursday,167,76884.0
+2026-04,Jubilee Hills,Tuesday,165,82741.0
+2026-04,Jubilee Hills,Wednesday,236,118319.0
+2026-04,Kondapur,Friday,1175,420096.0
+2026-04,Kondapur,Monday,935,318988.0
+2026-04,Kondapur,Saturday,1286,433922.0
+2026-04,Kondapur,Sunday,1273,431339.0
+2026-04,Kondapur,Thursday,1272,452284.0
+2026-04,Kondapur,Tuesday,1041,373635.0
+2026-04,Kondapur,Wednesday,1320,455467.0
+2026-04,LB Nagar,Friday,204,101991.0
+2026-04,LB Nagar,Monday,189,93965.0
+2026-04,LB Nagar,Saturday,215,110412.0
+2026-04,LB Nagar,Sunday,227,117632.0
+2026-04,LB Nagar,Thursday,239,117924.0
+2026-04,LB Nagar,Tuesday,161,76516.0
+2026-04,LB Nagar,Wednesday,275,140183.0
+2026-04,Manikonda,Friday,189,93333.0
+2026-04,Manikonda,Monday,184,84546.0
+2026-04,Manikonda,Saturday,189,87685.0
+2026-04,Manikonda,Sunday,216,91870.0
+2026-04,Manikonda,Thursday,238,108244.0
+2026-04,Manikonda,Tuesday,180,95906.0
+2026-04,Manikonda,Wednesday,255,131950.0
+2026-04,Nacharam,Friday,154,62851.0
+2026-04,Nacharam,Monday,146,60905.0
+2026-04,Nacharam,Saturday,164,66338.0
+2026-04,Nacharam,Sunday,190,77558.0
+2026-04,Nacharam,Thursday,174,82403.0
+2026-04,Nacharam,Tuesday,146,61241.0
+2026-04,Nacharam,Wednesday,186,84600.0
+2026-04,Nizampet,Friday,194,96042.0
+2026-04,Nizampet,Monday,198,100869.0
+2026-04,Nizampet,Saturday,216,102641.0
+2026-04,Nizampet,Sunday,228,118658.0
+2026-04,Nizampet,Thursday,225,116854.0
+2026-04,Nizampet,Tuesday,176,90071.0
+2026-04,Nizampet,Wednesday,225,115368.0
+2026-05,AS Rao Nagar,Friday,315,156257.0
+2026-05,AS Rao Nagar,Monday,251,120152.0
+2026-05,AS Rao Nagar,Saturday,330,155865.0
+2026-05,AS Rao Nagar,Sunday,619,336511.0
+2026-05,AS Rao Nagar,Thursday,252,116370.0
+2026-05,AS Rao Nagar,Tuesday,216,97621.0
+2026-05,AS Rao Nagar,Wednesday,209,97910.0
+2026-05,Himayatnagar,Friday,189,87438.0
+2026-05,Himayatnagar,Monday,159,79532.0
+2026-05,Himayatnagar,Saturday,158,69616.0
+2026-05,Himayatnagar,Sunday,279,140855.0
+2026-05,Himayatnagar,Thursday,117,54183.0
+2026-05,Himayatnagar,Tuesday,134,65695.0
+2026-05,Himayatnagar,Wednesday,139,64878.0
+2026-05,Jubilee Hills,Friday,262,126614.0
+2026-05,Jubilee Hills,Monday,204,94366.0
+2026-05,Jubilee Hills,Saturday,244,106931.0
+2026-05,Jubilee Hills,Sunday,334,150638.0
+2026-05,Jubilee Hills,Thursday,218,98385.0
+2026-05,Jubilee Hills,Tuesday,203,101635.0
+2026-05,Jubilee Hills,Wednesday,191,87237.0
+2026-05,Kondapur,Friday,1493,521552.0
+2026-05,Kondapur,Monday,954,337347.0
+2026-05,Kondapur,Saturday,1544,516187.0
+2026-05,Kondapur,Sunday,1747,636237.0
+2026-05,Kondapur,Thursday,1084,370853.0
+2026-05,Kondapur,Tuesday,1047,398454.0
+2026-05,Kondapur,Wednesday,1042,373527.0
+2026-05,LB Nagar,Friday,261,134300.0
+2026-05,LB Nagar,Monday,226,117756.0
+2026-05,LB Nagar,Saturday,293,161811.0
+2026-05,LB Nagar,Sunday,564,320052.0
+2026-05,LB Nagar,Thursday,265,138443.0
+2026-05,LB Nagar,Tuesday,208,103204.0
+2026-05,LB Nagar,Wednesday,157,70164.0
+2026-05,Manikonda,Friday,294,136130.0
+2026-05,Manikonda,Monday,266,137001.0
+2026-05,Manikonda,Saturday,368,166355.0
+2026-05,Manikonda,Sunday,447,221446.0
+2026-05,Manikonda,Thursday,253,127379.0
+2026-05,Manikonda,Tuesday,230,104487.0
+2026-05,Manikonda,Wednesday,277,132689.0
+2026-05,Nacharam,Friday,171,66907.0
+2026-05,Nacharam,Monday,171,66917.0
+2026-05,Nacharam,Saturday,208,80334.0
+2026-05,Nacharam,Sunday,354,170718.0
+2026-05,Nacharam,Thursday,185,75564.0
+2026-05,Nacharam,Tuesday,153,66218.0
+2026-05,Nacharam,Wednesday,157,60757.0
+2026-05,Nizampet,Friday,300,139534.0
+2026-05,Nizampet,Monday,217,107231.0
+2026-05,Nizampet,Saturday,287,141593.0
+2026-05,Nizampet,Sunday,526,260712.0
+2026-05,Nizampet,Thursday,241,111036.0
+2026-05,Nizampet,Tuesday,208,99729.0
+2026-05,Nizampet,Wednesday,192,91519.0
+2026-06,AS Rao Nagar,Friday,283,122641.0
+2026-06,AS Rao Nagar,Monday,288,134053.0
+2026-06,AS Rao Nagar,Saturday,273,128397.0
+2026-06,AS Rao Nagar,Sunday,444,214896.0
+2026-06,AS Rao Nagar,Thursday,216,95976.0
+2026-06,AS Rao Nagar,Tuesday,316,128690.0
+2026-06,AS Rao Nagar,Wednesday,221,96061.0
+2026-06,Himayatnagar,Friday,171,66906.0
+2026-06,Himayatnagar,Monday,232,94482.0
+2026-06,Himayatnagar,Saturday,170,70103.0
+2026-06,Himayatnagar,Sunday,241,111145.0
+2026-06,Himayatnagar,Thursday,162,67241.0
+2026-06,Himayatnagar,Tuesday,202,80304.0
+2026-06,Himayatnagar,Wednesday,168,65677.0
+2026-06,Jubilee Hills,Friday,253,119984.0
+2026-06,Jubilee Hills,Monday,241,99757.0
+2026-06,Jubilee Hills,Saturday,219,103753.0
+2026-06,Jubilee Hills,Sunday,278,118933.0
+2026-06,Jubilee Hills,Thursday,196,91215.0
+2026-06,Jubilee Hills,Tuesday,285,142482.0
+2026-06,Jubilee Hills,Wednesday,191,81450.0
+2026-06,Kondapur,Friday,1155,414103.0
+2026-06,Kondapur,Monday,1302,443746.0
+2026-06,Kondapur,Saturday,1329,434420.0
+2026-06,Kondapur,Sunday,1486,499037.0
+2026-06,Kondapur,Thursday,1194,417424.0
+2026-06,Kondapur,Tuesday,1289,461077.0
+2026-06,Kondapur,Wednesday,1151,372445.0
+2026-06,LB Nagar,Friday,227,102955.0
+2026-06,LB Nagar,Monday,237,122547.0
+2026-06,LB Nagar,Saturday,280,136478.0
+2026-06,LB Nagar,Sunday,325,157644.0
+2026-06,LB Nagar,Thursday,191,85437.0
+2026-06,LB Nagar,Tuesday,210,108162.0
+2026-06,LB Nagar,Wednesday,175,81371.0
+2026-06,Manikonda,Friday,245,115809.0
+2026-06,Manikonda,Monday,289,140307.0
+2026-06,Manikonda,Saturday,261,120284.0
+2026-06,Manikonda,Sunday,343,160568.0
+2026-06,Manikonda,Thursday,269,132784.0
+2026-06,Manikonda,Tuesday,261,126237.0
+2026-06,Manikonda,Wednesday,231,112876.0
+2026-06,Nacharam,Friday,192,76509.0
+2026-06,Nacharam,Monday,215,81677.0
+2026-06,Nacharam,Saturday,178,71059.0
+2026-06,Nacharam,Sunday,256,107180.0
+2026-06,Nacharam,Thursday,178,71532.0
+2026-06,Nacharam,Tuesday,207,83146.0
+2026-06,Nacharam,Wednesday,146,50006.0
+2026-06,Nizampet,Friday,191,91619.0
+2026-06,Nizampet,Monday,245,108719.0
+2026-06,Nizampet,Saturday,205,97253.0
+2026-06,Nizampet,Sunday,372,178932.0
+2026-06,Nizampet,Thursday,221,104447.0
+2026-06,Nizampet,Tuesday,232,117355.0
+2026-06,Nizampet,Wednesday,222,100027.0

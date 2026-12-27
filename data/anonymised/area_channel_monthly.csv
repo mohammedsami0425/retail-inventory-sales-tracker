@@ -1,0 +1,176 @@
+month,area,channel,orders,revenue_inr,cancelled_orders,cancellation_rate_pct,discount_pct_of_gross
+2026-01,AS Rao Nagar,Aggregator A,550,274080.0,17,3.0,18.7
+2026-01,AS Rao Nagar,Aggregator B,816,360748.0,55,6.31,17.06
+2026-01,AS Rao Nagar,Dine-in,28,17315.0,0,0.0,0.0
+2026-01,AS Rao Nagar,Other,35,7353.0,2,5.41,24.22
+2026-01,AS Rao Nagar,Takeaway,3,426.0,0,0.0,2.48
+2026-01,Himayatnagar,Aggregator A,286,137444.0,9,3.05,15.74
+2026-01,Himayatnagar,Aggregator B,575,226038.0,45,7.26,18.36
+2026-01,Himayatnagar,Dine-in,23,10150.0,0,0.0,0.0
+2026-01,Jubilee Hills,Aggregator A,456,202553.0,13,2.77,16.44
+2026-01,Jubilee Hills,Aggregator B,593,318465.0,19,3.1,14.05
+2026-01,Jubilee Hills,Dine-in,24,15898.0,0,0.0,0.0
+2026-01,Kondapur,Aggregator A,1870,664190.0,24,1.27,18.73
+2026-01,Kondapur,Aggregator B,3094,1011456.0,82,2.58,22.55
+2026-01,Kondapur,Dine-in,2240,756265.0,0,0.0,2.86
+2026-01,Kondapur,Other,81,20233.0,3,3.57,31.58
+2026-01,Kondapur,Takeaway,37,138573.0,3,7.5,5.01
+2026-01,LB Nagar,Aggregator A,721,323431.0,39,5.13,17.45
+2026-01,LB Nagar,Aggregator B,768,289167.0,40,4.95,19.44
+2026-01,LB Nagar,Dine-in,18,11415.0,0,0.0,0.0
+2026-01,Manikonda,Aggregator A,625,268261.0,22,3.4,19.91
+2026-01,Manikonda,Aggregator B,1070,453522.0,21,1.92,17.18
+2026-01,Manikonda,Takeaway,3,2523.0,0,0.0,0.0
+2026-01,Nacharam,Aggregator A,507,206560.0,14,2.69,19.12
+2026-01,Nacharam,Aggregator B,551,201306.0,21,3.67,20.42
+2026-01,Nacharam,Dine-in,6,3132.0,0,0.0,0.0
+2026-01,Nizampet,Aggregator A,658,320198.0,14,2.08,24.64
+2026-01,Nizampet,Aggregator B,751,346629.0,14,1.83,16.06
+2026-01,Nizampet,Dine-in,4,1989.0,0,0.0,0.0
+2026-02,AS Rao Nagar,Aggregator A,480,233918.0,8,1.64,14.39
+2026-02,AS Rao Nagar,Aggregator B,611,252858.0,32,4.98,19.25
+2026-02,AS Rao Nagar,Dine-in,18,10999.0,0,0.0,0.0
+2026-02,AS Rao Nagar,Other,13,2428.0,3,18.75,26.94
+2026-02,AS Rao Nagar,Takeaway,3,339.0,0,0.0,26.34
+2026-02,Himayatnagar,Aggregator A,357,179868.0,16,4.29,14.46
+2026-02,Himayatnagar,Aggregator B,417,153228.0,33,7.33,22.48
+2026-02,Himayatnagar,Dine-in,17,12190.0,0,0.0,0.0
+2026-02,Jubilee Hills,Aggregator A,647,282961.0,15,2.27,17.03
+2026-02,Jubilee Hills,Aggregator B,435,206878.0,20,4.4,17.83
+2026-02,Jubilee Hills,Dine-in,2,260.0,0,0.0,0.0
+2026-02,Jubilee Hills,Other,1,294.0,1,50.0,51.56
+2026-02,Kondapur,Aggregator A,2427,813187.0,38,1.54,20.07
+2026-02,Kondapur,Aggregator B,2946,907856.0,82,2.71,25.14
+2026-02,Kondapur,Dine-in,2141,775480.0,2,0.09,4.89
+2026-02,Kondapur,Other,15,3972.0,2,11.76,30.74
+2026-02,Kondapur,Takeaway,32,89850.0,3,8.57,3.36
+2026-02,LB Nagar,Aggregator A,770,346167.0,14,1.79,16.26
+2026-02,LB Nagar,Aggregator B,687,242924.0,28,3.92,23.48
+2026-02,LB Nagar,Dine-in,23,10638.0,0,0.0,0.0
+2026-02,Manikonda,Aggregator A,520,228622.0,19,3.53,15.75
+2026-02,Manikonda,Aggregator B,840,339571.0,45,5.08,19.47
+2026-02,Manikonda,Takeaway,1,1226.0,0,0.0,0.0
+2026-02,Nacharam,Aggregator A,445,193160.0,15,3.26,14.92
+2026-02,Nacharam,Aggregator B,362,137750.0,17,4.49,21.07
+2026-02,Nacharam,Dine-in,11,3897.0,0,0.0,0.0
+2026-02,Nizampet,Aggregator A,610,286413.0,18,2.87,26.2
+2026-02,Nizampet,Aggregator B,542,222099.0,18,3.21,20.0
+2026-02,Nizampet,Dine-in,14,3468.0,0,0.0,0.0
+2026-03,AS Rao Nagar,Aggregator A,628,325209.0,19,2.94,14.86
+2026-03,AS Rao Nagar,Aggregator B,724,286597.0,34,4.49,19.92
+2026-03,AS Rao Nagar,Dine-in,19,8026.0,0,0.0,0.0
+2026-03,AS Rao Nagar,Other,7,1031.0,4,36.36,56.19
+2026-03,Himayatnagar,Aggregator A,353,171847.0,22,5.87,14.61
+2026-03,Himayatnagar,Aggregator B,423,174740.0,32,7.03,18.88
+2026-03,Himayatnagar,Dine-in,20,13459.0,0,0.0,0.0
+2026-03,Jubilee Hills,Aggregator A,747,353140.0,18,2.35,17.21
+2026-03,Jubilee Hills,Aggregator B,467,231191.0,23,4.69,16.48
+2026-03,Jubilee Hills,Dine-in,1,1276.0,0,0.0,0.0
+2026-03,Kondapur,Aggregator A,3051,1021012.0,61,1.96,20.38
+2026-03,Kondapur,Aggregator B,2636,823982.0,138,4.97,24.56
+2026-03,Kondapur,Dine-in,2171,808119.0,1,0.05,3.32
+2026-03,Kondapur,Other,10,1736.0,0,0.0,61.67
+2026-03,Kondapur,Takeaway,46,132370.0,5,9.8,3.61
+2026-03,LB Nagar,Aggregator A,1001,504558.0,32,3.1,15.24
+2026-03,LB Nagar,Aggregator B,722,274652.0,44,5.74,21.01
+2026-03,LB Nagar,Dine-in,18,10612.0,0,0.0,0.0
+2026-03,Manikonda,Aggregator A,596,306085.0,24,3.87,13.67
+2026-03,Manikonda,Aggregator B,776,339107.0,35,4.32,18.52
+2026-03,Manikonda,Takeaway,4,3236.0,0,0.0,0.0
+2026-03,Nacharam,Aggregator A,536,241725.0,15,2.72,15.17
+2026-03,Nacharam,Aggregator B,448,182749.0,19,4.07,20.62
+2026-03,Nacharam,Dine-in,16,8881.0,0,0.0,0.0
+2026-03,Nacharam,Takeaway,1,177.0,0,0.0,0.0
+2026-03,Nizampet,Aggregator A,791,385238.0,14,1.74,26.44
+2026-03,Nizampet,Aggregator B,599,272472.0,13,2.12,17.74
+2026-03,Nizampet,Dine-in,8,2438.0,0,0.0,0.0
+2026-04,AS Rao Nagar,Aggregator A,623,313436.0,8,1.27,15.56
+2026-04,AS Rao Nagar,Aggregator B,843,359525.0,28,3.21,17.95
+2026-04,AS Rao Nagar,Dine-in,16,5219.0,0,0.0,0.0
+2026-04,AS Rao Nagar,Other,1,258.0,5,83.33,55.29
+2026-04,Himayatnagar,Aggregator A,344,163682.0,17,4.71,14.83
+2026-04,Himayatnagar,Aggregator B,510,240010.0,42,7.61,16.28
+2026-04,Himayatnagar,Dine-in,10,5668.0,0,0.0,0.0
+2026-04,Jubilee Hills,Aggregator A,703,308516.0,16,2.23,16.98
+2026-04,Jubilee Hills,Aggregator B,577,297178.0,32,5.25,15.92
+2026-04,Jubilee Hills,Dine-in,1,146.0,0,0.0,0.0
+2026-04,Kondapur,Aggregator A,3512,1064088.0,74,2.06,20.75
+2026-04,Kondapur,Aggregator B,2490,871242.0,128,4.89,20.83
+2026-04,Kondapur,Dine-in,2261,825074.0,2,0.09,2.45
+2026-04,Kondapur,Takeaway,39,125327.0,1,2.5,2.45
+2026-04,LB Nagar,Aggregator A,870,458613.0,30,3.33,15.87
+2026-04,LB Nagar,Aggregator B,631,293019.0,63,9.08,17.25
+2026-04,LB Nagar,Dine-in,9,6991.0,0,0.0,0.0
+2026-04,Manikonda,Aggregator A,459,236345.0,13,2.75,13.84
+2026-04,Manikonda,Aggregator B,989,455970.0,44,4.26,16.89
+2026-04,Manikonda,Takeaway,3,1219.0,0,0.0,0.0
+2026-04,Nacharam,Aggregator A,589,270412.0,16,2.64,15.46
+2026-04,Nacharam,Aggregator B,568,224021.0,26,4.38,18.96
+2026-04,Nacharam,Dine-in,3,1463.0,0,0.0,0.0
+2026-04,Nizampet,Aggregator A,702,371432.0,16,2.23,24.17
+2026-04,Nizampet,Aggregator B,759,368610.0,26,3.31,16.79
+2026-04,Nizampet,Dine-in,1,461.0,0,0.0,0.0
+2026-05,AS Rao Nagar,Aggregator A,894,451913.0,17,1.87,16.36
+2026-05,AS Rao Nagar,Aggregator B,1247,611493.0,57,4.37,16.31
+2026-05,AS Rao Nagar,Dine-in,35,13799.0,0,0.0,0.0
+2026-05,AS Rao Nagar,Other delivery,16,3481.0,0,0.0,31.58
+2026-05,Himayatnagar,Aggregator A,428,200556.0,46,9.7,15.22
+2026-05,Himayatnagar,Aggregator B,711,342668.0,72,9.2,17.87
+2026-05,Himayatnagar,Dine-in,23,15757.0,0,0.0,0.0
+2026-05,Himayatnagar,Other delivery,13,3216.0,1,7.14,41.31
+2026-05,Jubilee Hills,Aggregator A,759,311448.0,21,2.69,17.57
+2026-05,Jubilee Hills,Aggregator B,873,446527.0,60,6.43,16.56
+2026-05,Jubilee Hills,Dine-in,11,4511.0,0,0.0,0.0
+2026-05,Jubilee Hills,Other delivery,13,3320.0,1,7.14,54.79
+2026-05,Kondapur,Aggregator A,3332,1033037.0,61,1.8,21.34
+2026-05,Kondapur,Aggregator B,2919,1046468.0,166,5.38,20.65
+2026-05,Kondapur,Dine-in,2621,926890.0,4,0.15,4.3
+2026-05,Kondapur,Takeaway,39,147762.0,3,7.14,7.17
+2026-05,LB Nagar,Aggregator A,890,490358.0,41,4.4,15.9
+2026-05,LB Nagar,Aggregator B,1031,529288.0,72,6.53,16.57
+2026-05,LB Nagar,Dine-in,36,20741.0,0,0.0,0.0
+2026-05,LB Nagar,Other delivery,17,5343.0,1,5.56,18.47
+2026-05,Manikonda,Aggregator A,611,293556.0,20,3.17,14.56
+2026-05,Manikonda,Aggregator B,1496,721980.0,76,4.83,17.52
+2026-05,Manikonda,Other delivery,19,5285.0,0,0.0,22.87
+2026-05,Manikonda,Takeaway,9,4666.0,0,0.0,0.0
+2026-05,Nacharam,Aggregator A,653,279838.0,11,1.66,16.2
+2026-05,Nacharam,Aggregator B,732,303178.0,27,3.56,19.09
+2026-05,Nacharam,Dine-in,4,1800.0,0,0.0,0.0
+2026-05,Nacharam,Other delivery,10,2599.0,0,0.0,55.82
+2026-05,Nizampet,Aggregator A,881,430151.0,24,2.65,20.56
+2026-05,Nizampet,Aggregator B,1046,508894.0,35,3.24,17.52
+2026-05,Nizampet,Dine-in,24,8150.0,0,0.0,0.0
+2026-05,Nizampet,Other delivery,20,4159.0,1,4.76,36.56
+2026-06,AS Rao Nagar,Aggregator A,812,349760.0,14,1.69,16.33
+2026-06,AS Rao Nagar,Aggregator B,1126,538731.0,44,3.76,17.7
+2026-06,AS Rao Nagar,Dine-in,40,13853.0,0,0.0,0.0
+2026-06,AS Rao Nagar,Other delivery,63,18370.0,6,8.7,18.34
+2026-06,Himayatnagar,Aggregator A,621,238144.0,49,7.31,15.26
+2026-06,Himayatnagar,Aggregator B,671,297346.0,50,6.93,18.61
+2026-06,Himayatnagar,Dine-in,23,11737.0,0,0.0,0.0
+2026-06,Himayatnagar,Other delivery,31,8631.0,3,8.82,18.71
+2026-06,Jubilee Hills,Aggregator A,904,346212.0,28,3.0,17.36
+2026-06,Jubilee Hills,Aggregator B,729,397795.0,69,8.65,16.21
+2026-06,Jubilee Hills,Dine-in,8,7278.0,0,0.0,0.0
+2026-06,Jubilee Hills,Other delivery,22,6289.0,2,8.33,15.18
+2026-06,Kondapur,Aggregator A,3438,1047185.0,46,1.32,21.11
+2026-06,Kondapur,Aggregator B,2624,927342.0,143,5.17,21.61
+2026-06,Kondapur,Dine-in,2813,949176.0,2,0.07,3.89
+2026-06,Kondapur,Takeaway,31,118549.0,2,6.06,11.55
+2026-06,LB Nagar,Aggregator A,775,353468.0,32,3.97,16.24
+2026-06,LB Nagar,Aggregator B,802,416350.0,64,7.39,17.56
+2026-06,LB Nagar,Dine-in,41,16563.0,0,0.0,0.0
+2026-06,LB Nagar,Other delivery,27,8213.0,1,3.57,17.56
+2026-06,Manikonda,Aggregator A,583,264228.0,21,3.48,14.72
+2026-06,Manikonda,Aggregator B,1261,628026.0,88,6.52,17.61
+2026-06,Manikonda,Other delivery,52,14994.0,11,17.46,19.97
+2026-06,Manikonda,Takeaway,3,1617.0,0,0.0,0.0
+2026-06,Nacharam,Aggregator A,771,288071.0,18,2.28,15.73
+2026-06,Nacharam,Aggregator B,572,243668.0,23,3.87,17.94
+2026-06,Nacharam,Dine-in,9,5048.0,0,0.0,0.0
+2026-06,Nacharam,Other delivery,20,4322.0,0,0.0,18.93
+2026-06,Nizampet,Aggregator A,737,339731.0,17,2.25,8.9
+2026-06,Nizampet,Aggregator B,908,446445.0,31,3.3,18.13
+2026-06,Nizampet,Dine-in,6,1620.0,0,0.0,0.0
+2026-06,Nizampet,Other delivery,37,10556.0,1,2.63,16.59

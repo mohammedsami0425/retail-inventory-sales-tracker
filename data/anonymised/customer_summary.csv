@@ -1,0 +1,2 @@
+identified_orders,identified_share_of_success_pct,unique_customers,repeat_customers,repeat_customer_rate_pct,repeat_order_share_pct,repeat_revenue_share_pct,returning_order_share_pct,orders_per_customer,identified_aov_inr,identified_revenue_inr,median_recency_days,high_frequency_identities
+1515,1.4,1041,191,18.35,43.89,28.44,31.29,1.46,692.2,1048677.0,123.0,2

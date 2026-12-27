@@ -231,7 +231,15 @@ def load_real():
     return {name: pd.read_csv(AGG / f"{name}.csv") for name in
             ["monthly", "outlet_monthly", "channel_monthly", "payment_monthly",
              "weekday", "hourly", "daily", "weekday_hour",
-             "outlet_channel_monthly"]}
+             "outlet_channel_monthly", "area_monthly",
+             "area_channel_monthly", "area_weekday_monthly",
+             "economics_monthly", "status_value", "cancel_reasons",
+             "brand_monthly", "payment_detail_monthly",
+             "order_type_monthly", "basket_bands", "discount_bands",
+             "operations_monthly", "customer_summary",
+             "customer_frequency", "customer_monthly", "customer_cohorts",
+             "customer_segments", "customer_area", "customer_channel",
+             "data_quality"]}
 
 
 R = load_real()
@@ -239,6 +247,10 @@ monthly, outlet_m = R["monthly"], R["outlet_monthly"]
 channel_m, payment_m = R["channel_monthly"], R["payment_monthly"]
 weekday, daily, wh = R["weekday"], R["daily"], R["weekday_hour"]
 oc_m = R["outlet_channel_monthly"]
+area_m, area_ch_m, area_wd_m = (R["area_monthly"], R["area_channel_monthly"],
+                                R["area_weekday_monthly"])
+econ_m, ops_m = R["economics_monthly"], R["operations_monthly"]
+cust_sum = R["customer_summary"].iloc[0]
 ALL_MONTHS = monthly["month"].tolist()
 ALL_OUTLETS = sorted(outlet_m["outlet"].unique())
 ALL_CHANNELS = ["Aggregator A", "Aggregator B", "Dine-in", "Takeaway",
@@ -635,6 +647,470 @@ box.markdown(
     + rows + "</table>", unsafe_allow_html=True)
 st.markdown('<div style="height:6px"></div>', unsafe_allow_html=True)
 
+# ---------------------------------------------------------------- areas
+section("Area intelligence — hotspots",
+        "Which areas generate the orders, where demand concentrates, and "
+        "where it leaks. Responds to the month and channel filters.")
+
+f_area_ch = area_ch_m[area_ch_m["month"].isin(sel_months)
+                      & area_ch_m["channel"].isin(sel_channels)]
+area_agg = (f_area_ch.groupby("area").agg(
+    orders=("orders", "sum"), revenue=("revenue_inr", "sum"),
+    cancelled=("cancelled_orders", "sum")).reset_index())
+area_agg["aov"] = area_agg["revenue"] / area_agg["orders"]
+area_agg["share"] = area_agg["orders"] / area_agg["orders"].sum() * 100
+area_agg["rev_share"] = area_agg["revenue"] / area_agg["revenue"].sum() * 100
+area_agg["canc"] = (area_agg["cancelled"]
+                    / (area_agg["orders"] + area_agg["cancelled"]) * 100)
+area_agg["disc"] = [wavg(f_area_ch[f_area_ch["area"] == a],
+                         "discount_pct_of_gross") for a in area_agg["area"]]
+area_agg = area_agg.sort_values("orders", ascending=False).reset_index(drop=True)
+top_area = area_agg.iloc[0]
+top5_share = area_agg.head(5)["share"].sum()
+
+
+def area_period(months):
+    d = area_ch_m[area_ch_m["month"].isin(months)
+                  & area_ch_m["channel"].isin(sel_channels)]
+    g = d.groupby("area")["orders"].sum()
+    return g, g.sum()
+
+
+g_cur, tot_cur = area_period(cur_m)
+g_cmp, tot_cmp = area_period(cmp_m) if cmp_m else (g_cur.iloc[0:0], 0)
+share_cur = g_cur / tot_cur * 100 if tot_cur else g_cur
+share_cmp = g_cmp / tot_cmp * 100 if tot_cmp else g_cmp
+top_share_delta = (share_cur.get(top_area["area"], 0)
+                   - share_cmp.get(top_area["area"], 0)) if tot_cmp else None
+top5_delta = (share_cur.sort_values(ascending=False).head(5).sum()
+              - share_cmp.sort_values(ascending=False).head(5).sum()) if tot_cmp else None
+area_month_share = (area_m[area_m["month"].isin(sel_months)]
+                    .groupby("month")["orders"].sum())
+top_month_orders = (area_ch_m[(area_ch_m["area"] == top_area["area"])
+                              & area_ch_m["channel"].isin(sel_channels)]
+                    .groupby("month")["orders"].sum()
+                    .reindex(sel_months).fillna(0))
+top_month_share = top_month_orders / area_month_share.reindex(sel_months) * 100
+top5_month_share = (area_ch_m[area_ch_m["channel"].isin(sel_channels)]
+                    .groupby(["month", "area"])["orders"].sum().reset_index()
+                    .sort_values("orders", ascending=False)
+                    .groupby("month").head(5).groupby("month")["orders"].sum()
+                    .reindex(sel_months)
+                    / area_month_share.reindex(sel_months) * 100)
+aov_month = (f_area_ch.groupby("month")
+             .apply(lambda d: d["revenue_inr"].sum() / d["orders"].sum(),
+                    include_groups=False).reindex(sel_months))
+
+k1, k2, k3, k4 = st.columns(4)
+k1.markdown(kpi_card(
+    f"Hotspot · {top_area['area']}", f"{top_area['share']:.1f}% of orders",
+    delta_html(top_share_delta, cmp_label, pp=True),
+    top_month_share.tolist(), YELLOW), unsafe_allow_html=True)
+k2.markdown(kpi_card(
+    "Top-5 concentration", f"{top5_share:.1f}%",
+    delta_html(top5_delta, cmp_label, pp=True),
+    top5_month_share.tolist(), NAVY), unsafe_allow_html=True)
+k3.markdown(kpi_card(
+    "Areas served", f"{len(area_agg)}",
+    f'<span class="delta flat">{num(area_agg["orders"].sum())}</span> '
+    f'<span class="ctx">orders mapped</span>',
+    area_month_share.reindex(sel_months).tolist(), TEAL),
+    unsafe_allow_html=True)
+k4.markdown(kpi_card(
+    f"Hotspot basket · {top_area['area']}", f"₹{top_area['aov']:,.0f} AOV",
+    delta_html(pct_delta(top_area["aov"],
+                         area_agg["revenue"].sum() / area_agg["orders"].sum()),
+               "vs network AOV"),
+    aov_month.tolist(), SKY), unsafe_allow_html=True)
+st.markdown('<div style="height:14px"></div>', unsafe_allow_html=True)
+
+left, right = st.columns([6, 5])
+with left:
+    box = card("Orders by area — ranked",
+               "Share of all orders in the selected period · yellow = hotspot")
+    a = area_agg.sort_values("orders")
+    fig = go.Figure(go.Bar(
+        y=a["area"], x=a["orders"] / 1000, orientation="h",
+        marker_color=[YELLOW if v == a["orders"].max() else NAVY
+                      for v in a["orders"]],
+        text=[f"{num(o)} · {s:.1f}%" for o, s in zip(a["orders"], a["share"])],
+        textposition="outside", textfont=dict(size=11.5, color=INK),
+        customdata=np.stack([a["aov"], a["canc"]], axis=1),
+        hovertemplate=("%{y}: %{x:.1f}k orders<br>AOV ₹%{customdata[0]:,.0f}"
+                       " · Cancel %{customdata[1]:.1f}%<extra></extra>")))
+    fig.update_layout(xaxis=dict(title="Orders (thousands)",
+                                 range=[0, a["orders"].max() / 1000 * 1.32]))
+    box.plotly_chart(style_fig(fig, 360, legend=False), width="stretch",
+                     config={"displayModeBar": False})
+with right:
+    box = card("Channel mix by area",
+               "How each area orders — aggregator dependence varies by locality")
+    mix = (f_area_ch.groupby(["area", "channel"])["orders"].sum().reset_index())
+    mix["pct"] = mix["orders"] / mix.groupby("area")["orders"].transform("sum") * 100
+    order = area_agg["area"].tolist()[::-1]
+    fig = go.Figure()
+    for ch in ALL_CHANNELS:
+        d = mix[mix["channel"] == ch].set_index("area").reindex(order)
+        if d["pct"].notna().sum() == 0:
+            continue
+        fig.add_bar(y=order, x=d["pct"].fillna(0), orientation="h", name=ch,
+                    marker_color=CHANNEL_COLORS.get(ch, "#C4CEDD"),
+                    hovertemplate=f"%{{y}} · {ch}: %{{x:.1f}}%<extra></extra>")
+    fig.update_layout(barmode="stack",
+                      xaxis=dict(title="% of area orders", range=[0, 100]))
+    box.plotly_chart(style_fig(fig, 360), width="stretch",
+                     config={"displayModeBar": False})
+
+left, right = st.columns([6, 5])
+with left:
+    box = card("Hotspot trend — top 5 areas",
+               "Monthly orders · is the hotspot still pulling away?")
+    trend = (area_ch_m[area_ch_m["channel"].isin(sel_channels)]
+             .groupby(["month", "area"])["orders"].sum().reset_index())
+    fig = go.Figure()
+    palette = [NAVY, TEAL, SKY, RED, "#8FA6C8"]
+    for i, name in enumerate(area_agg.head(5)["area"]):
+        d = trend[trend["area"] == name].set_index("month").reindex(ALL_MONTHS)
+        fig.add_scatter(x=[mlabel(m) for m in ALL_MONTHS], y=d["orders"],
+                        mode="lines+markers", name=name,
+                        line=dict(color=palette[i % len(palette)], width=3),
+                        marker=dict(size=7),
+                        hovertemplate=f"{name} %{{x}}: %{{y:,.0f}} orders<extra></extra>")
+    fig.update_layout(yaxis=dict(title="Orders / month"))
+    box.plotly_chart(style_fig(fig, 330), width="stretch",
+                     config={"displayModeBar": False})
+with right:
+    box = card("Area × weekday heatmap",
+               "Average orders per day · colour capped so smaller areas stay readable")
+    f_wd = area_wd_m[area_wd_m["month"].isin(sel_months)]
+    days_in_period = daily[daily["day"].str[:7].isin(sel_months)].shape[0] or 1
+    piv = (f_wd.groupby(["area", "day"])["orders"].sum().unstack(fill_value=0)
+           .reindex(index=area_agg["area"].tolist(),
+                    columns=["Monday", "Tuesday", "Wednesday", "Thursday",
+                             "Friday", "Saturday", "Sunday"], fill_value=0)
+           / (days_in_period / 7))
+    fig = go.Figure(go.Heatmap(
+        z=piv.values, x=[d[:3] for d in piv.columns], y=piv.index.tolist(),
+        zmin=0, zmax=120,
+        colorscale=[[0, "#EEF2F8"], [0.35, "#9DB8E8"], [0.7, NAVY2], [1, NAVY]],
+        hovertemplate="%{y} %{x}: %{z:.0f} orders/day<extra></extra>",
+        colorbar=dict(title="Orders/day", thickness=11,
+                      tickfont=dict(size=10.5))))
+    fig.update_layout(yaxis=dict(autorange="reversed"))
+    box.plotly_chart(style_fig(fig, 330, legend=False), width="stretch",
+                     config={"displayModeBar": False})
+
+# area scorecard + insights
+box = card("Area scorecard", "Every area, every leakage — ranked by orders")
+rows = ""
+for rank_i, (_, r) in enumerate(area_agg.iterrows(), 1):
+    status = ("Hotspot", "amber") if rank_i <= 3 else \
+        (("Steady", "navy") if rank_i <= 6 else ("Long-tail", "grey"))
+    canc_pill = "red" if r["canc"] >= 5 else ("amber" if r["canc"] >= 3.5 else "green")
+    disc_pill = "red" if r["disc"] >= 18 else ("amber" if r["disc"] >= 16 else "green")
+    rows += (f"<tr><td>{r['area']}</td>"
+             f"<td><span class='pill {status[1]}'>{status[0]}</span></td>"
+             f"<td>{num(r['orders'])}</td><td>{r['share']:.1f}%</td>"
+             f"<td>{inr(r['revenue'])}</td><td>{r['rev_share']:.1f}%</td>"
+             f"<td>₹{r['aov']:,.0f}</td>"
+             f"<td><span class='pill {canc_pill}'>{r['canc']:.1f}%</span></td>"
+             f"<td><span class='pill {disc_pill}'>{r['disc']:.1f}%</span></td></tr>")
+box.markdown(
+    "<table class='bi'><tr><th>Area</th><th>Status</th><th>Orders</th>"
+    "<th>Order share</th><th>Revenue</th><th>Rev share</th><th>AOV</th>"
+    "<th>Cancellation</th><th>Discount depth</th></tr>"
+    + rows + "</table>", unsafe_allow_html=True)
+st.markdown('<div style="height:14px"></div>', unsafe_allow_html=True)
+
+growth = {}
+for name in area_agg["area"]:
+    first = trend[(trend["area"] == name)
+                  & (trend["month"] == sel_months[0])]["orders"].sum()
+    last = trend[(trend["area"] == name)
+                 & (trend["month"] == sel_months[-1])]["orders"].sum()
+    growth[name] = pct_delta(last, first)
+fastest = max(growth, key=lambda k: growth[k] if growth[k] is not None else -999)
+premium = area_agg[area_agg["orders"] >= 1000].sort_values(
+    "aov", ascending=False).iloc[0]
+leak = area_agg[area_agg["orders"] >= 1000].sort_values(
+    "canc", ascending=False).iloc[0]
+network_aov = area_agg["revenue"].sum() / area_agg["orders"].sum()
+area_insights = [
+    ("Concentration risk",
+     f"{top_area['area']} alone is {top_area['share']:.1f}% of orders",
+     f"Top 5 areas hold {top5_share:.1f}% of demand. A disruption in "
+     f"{top_area['area']} hits nearly half the network's order book — "
+     f"capacity and staffing there are the network's single point of failure."),
+    ("Fastest-growing area",
+     f"{fastest} {growth[fastest]:+.1f}% {mlabel(sel_months[0])} → "
+     f"{mlabel(sel_months[-1])}",
+     f"Monthly orders in {fastest} grew fastest of the {len(area_agg)} areas. "
+     f"Watch whether growth holds or was a one-month spike before adding capacity."),
+    ("Premium basket",
+     f"{premium['area']} orders at ₹{premium['aov']:,.0f} AOV",
+     f"{premium['area']} carries the richest basket of any sizeable area — "
+     f"₹{premium['aov'] - network_aov:,.0f} above the ₹{network_aov:,.0f} "
+     f"network average on {premium['share']:.1f}% of orders. Premium range "
+     f"and bundles belong here first."),
+    ("Cancellation hotspot",
+     f"{leak['area']} cancels {leak['canc']:.1f}% of placed orders",
+     f"Highest cancellation of any sizeable area, against a network rate of "
+     f"{area_agg['cancelled'].sum() / (area_agg['orders'].sum() + area_agg['cancelled'].sum()) * 100:.1f}%. "
+     f"Dispatch radius, prep time or aggregator allocation in {leak['area']} "
+     f"needs a look before more demand is pushed there."),
+]
+cols = st.columns(4)
+for col, (tag, head, proof) in zip(cols, area_insights):
+    col.markdown(f'<div class="insight"><div class="tag">{tag}</div>'
+                 f'<div class="head">{head}</div>'
+                 f'<div class="proof">{proof}</div></div>',
+                 unsafe_allow_html=True)
+st.markdown('<div style="height:6px"></div>', unsafe_allow_html=True)
+
+
+# ---------------------------------------------------------------- customers
+section("Customer intelligence",
+        "Repeat behaviour, cohorts and RFM segments from identified orders. "
+        f"Identity is captured on only {cust_sum['identified_share_of_success_pct']:.1f}% of "
+        "successful orders (mostly dine-in/takeaway), so read this as a "
+        "loyalty sample, not the whole customer base.")
+c1, c2, c3, c4, c5, c6 = st.columns(6)
+cust_kpis = [
+    ("Identified customers", num(cust_sum["unique_customers"]),
+     f'<span class="ctx">{num(cust_sum["identified_orders"])} orders · '
+     f'{cust_sum["identified_share_of_success_pct"]:.1f}% of success</span>',
+     R["customer_monthly"]["unique_customers"], NAVY),
+    ("Repeat customer rate", f"{cust_sum['repeat_customer_rate_pct']:.1f}%",
+     f'<span class="ctx">{num(cust_sum["repeat_customers"])} customers ordered 2+ times</span>',
+     R["customer_monthly"]["returning_order_share_pct"], TEAL),
+    ("Repeat revenue share", f"{cust_sum['repeat_revenue_share_pct']:.1f}%",
+     '<span class="ctx">of identified revenue</span>',
+     R["customer_monthly"]["revenue_inr"], SKY),
+    ("Orders / customer", f"{cust_sum['orders_per_customer']:.2f}",
+     f'<span class="ctx">returning orders {cust_sum["returning_order_share_pct"]:.1f}%</span>',
+     R["customer_monthly"]["identified_orders"], NAVY2),
+    ("Identified AOV", f"₹{cust_sum['identified_aov_inr']:,.0f}",
+     f'<span class="ctx">vs ₹{total_aov:,.0f} network — dine-in skew</span>',
+     R["customer_monthly"]["revenue_inr"] / R["customer_monthly"]["identified_orders"], "#B98A00"),
+    ("Median recency", f"{cust_sum['median_recency_days']:.0f} days",
+     '<span class="ctx">since last identified order</span>',
+     R["customer_monthly"]["new_customers"], RED),
+]
+for col, (label, value, delta, spark, color) in zip(
+        [c1, c2, c3, c4, c5, c6], cust_kpis):
+    col.markdown(kpi_card(label, value, delta, list(spark), color),
+                 unsafe_allow_html=True)
+st.markdown('<div style="height:14px"></div>', unsafe_allow_html=True)
+
+left, right = st.columns([6, 5])
+with left:
+    box = card("Cohort retention — % ordering again",
+               "Rows = first-order month · columns = months since first order")
+    coh = R["customer_cohorts"]
+    piv = coh.pivot(index="cohort_month", columns="months_since_first",
+                    values="retention_pct").fillna(0)
+    labels = [f"{mlabel(m)} (n={int(coh[coh['cohort_month'] == m]['cohort_customers'].iloc[0])})"
+              for m in piv.index]
+    fig = go.Figure(go.Heatmap(
+        z=piv.values, x=[f"+{int(c)} mo" for c in piv.columns], y=labels,
+        zmin=0, zmax=100,
+        colorscale=[[0, "#EEF2F8"], [0.25, "#9DB8E8"], [0.65, NAVY2], [1, NAVY]],
+        text=[[f"{v:.0f}%" if v else "—" for v in row] for row in piv.values],
+        texttemplate="%{text}", textfont=dict(size=11),
+        hovertemplate="%{y} %{x}: %{z:.1f}% retained<extra></extra>",
+        colorbar=dict(title="Retained %", thickness=11, tickfont=dict(size=10.5))))
+    fig.update_layout(yaxis=dict(autorange="reversed"))
+    box.plotly_chart(style_fig(fig, 330, legend=False), width="stretch",
+                     config={"displayModeBar": False})
+with right:
+    box = card("Order frequency — customers vs revenue",
+               "One-and-done dominates the identified base")
+    freq = R["customer_frequency"]
+    fig = go.Figure()
+    fig.add_bar(x=freq["freq_bucket"].astype(str) + " orders",
+                y=freq["customer_share_pct"], name="% customers",
+                marker_color=NAVY,
+                hovertemplate="%{x}: %{y:.1f}% of customers<extra></extra>")
+    fig.add_bar(x=freq["freq_bucket"].astype(str) + " orders",
+                y=freq["revenue_share_pct"], name="% revenue",
+                marker_color=YELLOW,
+                hovertemplate="%{x}: %{y:.1f}% of identified revenue<extra></extra>")
+    fig.update_layout(barmode="group", yaxis=dict(title="% share"))
+    box.plotly_chart(style_fig(fig, 330), width="stretch",
+                     config={"displayModeBar": False})
+
+left, right = st.columns([7, 4])
+with left:
+    box = card("RFM segments — where the identified base sits",
+               "Recency × frequency × monetary · counts and revenue only")
+    seg = R["customer_segments"]
+    rows = ""
+    seg_pill = {"Champions": "green", "Loyal": "green", "New": "navy",
+                "Potential": "amber", "At risk": "red", "Hibernating": "grey",
+                "Shared / high-frequency identity": "grey"}
+    for _, r in seg.iterrows():
+        rows += (f"<tr><td><span class='pill {seg_pill.get(r['segment'], 'grey')}'>"
+                 f"{r['segment']}</span></td><td>{num(r['customers'])}</td>"
+                 f"<td>{r['customer_share_pct']:.1f}%</td>"
+                 f"<td>{num(r['orders'])}</td><td>{inr(r['revenue_inr'])}</td>"
+                 f"<td>{r['revenue_share_pct']:.1f}%</td>"
+                 f"<td>₹{r['aov_inr']:,.0f}</td>"
+                 f"<td>{r['median_recency_days']:.0f} d</td></tr>")
+    box.markdown(
+        "<table class='bi'><tr><th>Segment</th><th>Customers</th><th>Cust %</th>"
+        "<th>Orders</th><th>Revenue</th><th>Rev %</th><th>AOV</th>"
+        "<th>Median recency</th></tr>" + rows + "</table>",
+        unsafe_allow_html=True)
+with right:
+    box = card("Identified customers by channel & area",
+               "Small cells suppressed · identity capture is channel-skewed")
+    rows = ""
+    for _, r in R["customer_channel"].iterrows():
+        rows += (f"<tr><td>{r['channel']}</td><td>{num(r['customers'])}</td>"
+                 f"<td>{num(r['orders'])}</td><td>₹{r['aov_inr']:,.0f}</td></tr>")
+    for _, r in R["customer_area"].iterrows():
+        rows += (f"<tr><td>{r['area']}</td><td>{num(r['customers'])}</td>"
+                 f"<td>{num(r['orders'])}</td><td>₹{r['aov_inr']:,.0f}</td></tr>")
+    box.markdown(
+        "<table class='bi'><tr><th>Channel / area</th><th>Customers</th>"
+        "<th>Orders</th><th>AOV</th></tr>" + rows + "</table>",
+        unsafe_allow_html=True)
+
+churn_share = seg[seg["segment"].isin(["At risk", "Hibernating"])]["customer_share_pct"].sum()
+one_done = freq[freq["freq_bucket"].astype(str) == "1"]["customer_share_pct"].iloc[0]
+coh1 = coh[coh["months_since_first"] == 1]["retention_pct"]
+cust_insights = [
+    ("Loyalty gap", f"{one_done:.0f}% of identified customers order once",
+     f"Repeat customers are {cust_sum['repeat_customer_rate_pct']:.1f}% of the "
+     f"identified base but {cust_sum['repeat_revenue_share_pct']:.1f}% of its "
+     f"revenue. A second-order nudge is the cheapest growth lever in the data."),
+    ("Cohort decay", f"Month-1 retention averages {coh1.mean():.1f}%",
+     "Every cohort decays fast after the first order; by month +3 retention "
+     "is in low single digits. The business re-acquires demand monthly "
+     "instead of compounding a base."),
+    ("Churn risk", f"{churn_share:.0f}% of identified customers are dormant",
+     "At-risk + hibernating segments hold the majority of identified "
+     "customers. Win-back offers targeted here beat blanket discounting."),
+    ("Identity capture", f"Only {cust_sum['identified_share_of_success_pct']:.1f}% of orders identify the customer",
+     "Aggregator orders arrive anonymised; dine-in/takeaway capture is "
+     "partial and falling month on month. Fix capture at billing before "
+     "scaling any loyalty programme."),
+]
+st.markdown('<div style="height:14px"></div>', unsafe_allow_html=True)
+cols = st.columns(4)
+for col, (tag, head, proof) in zip(cols, cust_insights):
+    col.markdown(f'<div class="insight"><div class="tag">{tag}</div>'
+                 f'<div class="head">{head}</div>'
+                 f'<div class="proof">{proof}</div></div>',
+                 unsafe_allow_html=True)
+st.markdown('<div style="height:6px"></div>', unsafe_allow_html=True)
+
+# ---------------------------------------------------------------- economics
+section("Order economics & operations",
+        "Every money component and operational signal in the export — "
+        "charges, tax, complimentary orders, cancel reasons, peak load "
+        "and field coverage.")
+f_econ = econ_m[econ_m["month"].isin(sel_months)]
+f_ops = ops_m[ops_m["month"].isin(sel_months)]
+left, right = st.columns([6, 5])
+with left:
+    box = card("Where the gross rupee goes",
+               "Monthly gross → discount, tax, container charges → net realised")
+    fig = go.Figure()
+    for col_name, label, color in [
+            ("discount_inr", "Discount", RED), ("tax_inr", "Tax", SKY),
+            ("container_inr", "Container charges", TEAL),
+            ("net_inr", "Net realised", NAVY)]:
+        fig.add_bar(x=[MONTH_LABEL[m] for m in f_econ["month"]],
+                    y=f_econ[col_name] / 1e5, name=label, marker_color=color,
+                    hovertemplate=f"{label} %{{x}}: ₹%{{y:.1f}} lakh<extra></extra>")
+    fig.update_layout(barmode="stack", yaxis=dict(title="₹ lakh"))
+    box.plotly_chart(style_fig(fig, 340), width="stretch",
+                     config={"displayModeBar": False})
+with right:
+    box = card("Basket bands — order value distribution",
+               "% of successful orders per band, selected period")
+    bb = (R["basket_bands"][R["basket_bands"]["month"].isin(sel_months)]
+          .groupby("basket_band")[["orders", "revenue_inr"]].sum()
+          .reindex(["Under ₹200", "₹200–399", "₹400–699", "₹700–999",
+                    "₹1,000–1,499", "₹1,500+"]).reset_index())
+    bb["share"] = bb["orders"] / bb["orders"].sum() * 100
+    fig = go.Figure(go.Bar(
+        x=bb["basket_band"], y=bb["share"], marker_color=NAVY,
+        text=[f"{v:.1f}%" for v in bb["share"]], textposition="outside",
+        customdata=bb["revenue_inr"],
+        hovertemplate="%{x}: %{y:.1f}% of orders · ₹%{customdata:,.0f}<extra></extra>"))
+    fig.update_layout(yaxis=dict(title="% of orders"))
+    box.plotly_chart(style_fig(fig, 340, legend=False), width="stretch",
+                     config={"displayModeBar": False})
+
+left, right = st.columns([6, 5])
+with left:
+    box = card("Cancellation reasons — recorded vs silent",
+               "Share of cancelled orders by categorised reason")
+    cr = (R["cancel_reasons"][R["cancel_reasons"]["month"].isin(sel_months)]
+          .groupby("cancel_category")["cancelled_orders"].sum()
+          .sort_values(ascending=True).reset_index())
+    cr["share"] = cr["cancelled_orders"] / cr["cancelled_orders"].sum() * 100
+    fig = go.Figure(go.Bar(
+        y=cr["cancel_category"], x=cr["share"], orientation="h",
+        marker_color=[RED if v == cr["share"].max() else NAVY for v in cr["share"]],
+        text=[f"{v:.1f}%" for v in cr["share"]], textposition="outside",
+        hovertemplate="%{y}: %{x:.1f}% of cancellations<extra></extra>"))
+    fig.update_layout(xaxis=dict(title="% of cancelled orders",
+                                 range=[0, cr["share"].max() * 1.25]))
+    box.plotly_chart(style_fig(fig, 330, legend=False), width="stretch",
+                     config={"displayModeBar": False})
+with right:
+    box = card("Virtual brand mix",
+               "Revenue share by generic brand label · dine-in has no virtual brand")
+    bm = (R["brand_monthly"][R["brand_monthly"]["month"].isin(sel_months)]
+          .groupby("brand")[["orders", "revenue_inr"]].sum().reset_index())
+    bm["share"] = bm["revenue_inr"] / bm["revenue_inr"].sum() * 100
+    bm = bm.sort_values("share", ascending=True)
+    fig = go.Figure(go.Bar(
+        y=bm["brand"], x=bm["share"], orientation="h", marker_color=TEAL,
+        text=[f"{v:.1f}%" for v in bm["share"]], textposition="outside",
+        hovertemplate="%{y}: %{x:.1f}% of revenue<extra></extra>"))
+    fig.update_layout(xaxis=dict(title="% of revenue",
+                                 range=[0, bm["share"].max() * 1.25]))
+    box.plotly_chart(style_fig(fig, 330, legend=False), width="stretch",
+                     config={"displayModeBar": False})
+
+left, right = st.columns([7, 4])
+with left:
+    box = card("Operations scorecard",
+               "Peak load, complimentary orders, weekend weight and capture coverage by month")
+    rows = ""
+    for _, r in f_ops.iterrows():
+        rows += (f"<tr><td>{mlabel(r['month'])}</td>"
+                 f"<td>{num(r['placed_orders'])}</td>"
+                 f"<td>{r['peak_hour_orders_max']:.0f} / {r['peak_hour_orders_avg']:.0f}</td>"
+                 f"<td>{r['weekend_order_share_pct']:.1f}%</td>"
+                 f"<td>{num(r['complimentary_orders'])} · {inr(r['complimentary_value_inr'])}</td>"
+                 f"<td>{r['kot_coverage_pct']:.1f}%</td>"
+                 f"<td>{r['identified_customer_pct']:.1f}%</td></tr>")
+    box.markdown(
+        "<table class='bi'><tr><th>Month</th><th>Placed orders</th>"
+        "<th>Peak hour max/avg</th><th>Weekend share</th>"
+        "<th>Complimentary</th><th>KOT coverage</th>"
+        "<th>Customer identified</th></tr>" + rows + "</table>",
+        unsafe_allow_html=True)
+with right:
+    box = card("Field coverage — what the export actually captures",
+               "Empty fields are findings too: staff and party size are never recorded")
+    dq = R["data_quality"].sort_values("coverage_pct")
+    fig = go.Figure(go.Bar(
+        y=dq["field"], x=dq["coverage_pct"], orientation="h",
+        marker_color=[RED if v < 5 else (YELLOW if v < 60 else TEAL)
+                      for v in dq["coverage_pct"]],
+        text=[f"{v:.1f}%" for v in dq["coverage_pct"]], textposition="outside",
+        hovertemplate="%{y}: %{x:.1f}% populated<extra></extra>"))
+    fig.update_layout(xaxis=dict(title="% populated", range=[0, 118]))
+    box.plotly_chart(style_fig(fig, 330, legend=False), width="stretch",
+                     config={"displayModeBar": False})
+st.markdown('<div style="height:6px"></div>', unsafe_allow_html=True)
+
 # ---------------------------------------------------------------- demand patterns
 section("Demand patterns",
         "When the network actually trades — roster, prep and dispatch should mirror this heat.")
@@ -652,6 +1128,7 @@ with left:
     fig = go.Figure(go.Heatmap(
         z=piv.values, x=[f"{h:02d}:00" for h in piv.columns],
         y=[d[:3] for d in piv.index],
+        zmin=0, zmax=120,
         colorscale=[[0, "#EEF2F8"], [0.35, "#9DB8E8"], [0.7, NAVY2], [1, NAVY]],
         hovertemplate="%{y} %{x}: %{z:.0f} orders/day<extra></extra>",
         colorbar=dict(title="Orders/day", thickness=11, tickfont=dict(size=10.5))))
