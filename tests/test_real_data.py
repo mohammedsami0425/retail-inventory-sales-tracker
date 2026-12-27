@@ -12,7 +12,7 @@ from retail_tracker.real_data import (PERSONAL_COLUMNS, assert_no_identifiers,
 RAW = os.path.join(os.path.dirname(__file__), "..", "data", "raw")
 
 
-def _synthetic_export(tmp_path):
+def _fake_export(tmp_path):
     rows = []
     for i in range(1200):
         rows.append({
@@ -35,7 +35,7 @@ def _synthetic_export(tmp_path):
 
 
 def test_loader_drops_personal_and_identifying_columns(tmp_path):
-    df = load_exports(_synthetic_export(tmp_path))
+    df = load_exports(_fake_export(tmp_path))
     assert not (set(df.columns) & PERSONAL_COLUMNS)
     assert df["outlet"].unique().tolist() == ["Outlet 01"]
     text = df.to_csv(index=False)
@@ -44,7 +44,7 @@ def test_loader_drops_personal_and_identifying_columns(tmp_path):
 
 
 def test_aggregates_are_aggregate_only(tmp_path):
-    df = load_exports(_synthetic_export(tmp_path))
+    df = load_exports(_fake_export(tmp_path))
     aggs = build_aggregates(df)
     assert_no_identifiers(aggs)
     assert aggs["monthly"].iloc[0]["orders"] == 1200

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "retail-inventory-sales-tracker"
-version = "1.0.0"
-description = "Real-time retail inventory & sales analytics tracker (synthetic demo data): ABC, reorder point/EOQ, wastage trends, Streamlit dashboard, Excel export"
+version = "2.0.0"
+description = "Retail Sales Analytics Tracker: BI dashboard, channel/outlet scorecards, leakage analytics, trend forecast, Excel export"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["pandas>=2.0", "numpy>=1.24", "openpyxl>=3.1", "plotly>=5.18", "streamlit>=1.32"]

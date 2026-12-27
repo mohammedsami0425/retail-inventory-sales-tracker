@@ -1,13 +1,11 @@
-"""Loader + anonymiser for real POS/ERP order-summary exports.
+"""Loader + anonymiser for POS/ERP order-summary exports.
 
-The business owner authorised use of this data for this project on one
-condition: the business must not be named. This module enforces that by
-construction — it reads only the columns needed for aggregate analytics,
-drops every personal/identifying column (customer name/phone/address,
-invoice/KOT numbers, GSTIN, area, staff assignment) before any analysis,
-maps outlets to Outlet 01..NN and sales channels to generic labels, and
-emits aggregate tables only. Raw exports are never written to the repo
-(``data/raw/`` is gitignored).
+Reads only the columns needed for aggregate analytics, drops every
+personal/identifying column (customer name/phone/address, invoice/KOT
+numbers, GSTIN, area, staff assignment) before any analysis, maps outlets
+to Outlet 01..NN and sales channels to generic labels, and emits aggregate
+tables only. Raw exports are never written to the repo (``data/raw/`` is
+gitignored).
 """
 from __future__ import annotations
 
@@ -128,17 +126,37 @@ def build_aggregates(df: pd.DataFrame) -> dict[str, pd.DataFrame]:
                             "complimentary_orders"]].sum(axis=1)
     monthly["cancellation_rate_pct"] = monthly["cancelled_orders"] / total_orders * 100
 
+    def enrich(frame: pd.DataFrame, keys: list[str]) -> pd.DataFrame:
+        """Add cancellation + discount depth to a monthly aggregate."""
+        canc = (df[df["status"] == "Cancelled"].groupby(keys).size()
+                .rename("cancelled_orders").reset_index())
+        frame = frame.merge(canc, on=keys, how="left")
+        frame["cancelled_orders"] = frame["cancelled_orders"].fillna(0).astype(int)
+        placed = frame["orders"] + frame["cancelled_orders"]
+        frame["cancellation_rate_pct"] = frame["cancelled_orders"] / placed * 100
+        frame["discount_pct_of_gross"] = (frame["discount_inr"]
+                                          / frame["gross_inr"] * 100)
+        return frame.drop(columns=["gross_inr", "discount_inr"])
+
     outlet_monthly = ok.groupby(["month", "outlet"]).agg(
-        orders=("total", "size"), revenue_inr=("total", "sum")).reset_index()
+        orders=("total", "size"), revenue_inr=("total", "sum"),
+        gross_inr=("my_amount", "sum"),
+        discount_inr=("discount", "sum")).reset_index()
     outlet_monthly["avg_order_value_inr"] = (outlet_monthly["revenue_inr"]
                                              / outlet_monthly["orders"])
+    outlet_monthly = enrich(outlet_monthly, ["month", "outlet"])
 
     def mix(col: str) -> pd.DataFrame:
         m = ok.groupby(["month", col]).agg(
-            orders=("total", "size"), revenue_inr=("total", "sum")).reset_index()
+            orders=("total", "size"), revenue_inr=("total", "sum"),
+            gross_inr=("my_amount", "sum"),
+            discount_inr=("discount", "sum")).reset_index()
         m["revenue_share_pct"] = (m["revenue_inr"]
                                   / m.groupby("month")["revenue_inr"].transform("sum") * 100)
-        return m
+        return enrich(m, ["month", col])
+
+    outlet_channel_monthly = ok.groupby(["month", "outlet", "channel"]).agg(
+        orders=("total", "size"), revenue_inr=("total", "sum")).reset_index()
 
     weekday = ok.assign(day=ok["date"].dt.day_name()).groupby("day").agg(
         orders=("total", "size"), revenue_inr=("total", "sum")).reindex(
@@ -149,6 +167,23 @@ def build_aggregates(df: pd.DataFrame) -> dict[str, pd.DataFrame]:
     hour = ok.assign(hour=ok["date"].dt.hour).groupby("hour").agg(
         orders=("total", "size"), revenue_inr=("total", "sum")).reset_index()
 
+    daily = ok.assign(day=ok["date"].dt.normalize()).groupby("day").agg(
+        orders=("total", "size"), revenue_inr=("total", "sum")).reset_index()
+    daily["avg_order_value_inr"] = daily["revenue_inr"] / daily["orders"]
+    daily["day"] = daily["day"].dt.strftime("%Y-%m-%d")
+
+    weekday_hour = ok.assign(day=ok["date"].dt.day_name(),
+                             hour=ok["date"].dt.hour).groupby(
+        ["day", "hour"]).agg(orders=("total", "size"),
+                             revenue_inr=("total", "sum")).reset_index()
+    weekday_hour["day"] = pd.Categorical(
+        weekday_hour["day"],
+        categories=["Monday", "Tuesday", "Wednesday", "Thursday",
+                    "Friday", "Saturday", "Sunday"], ordered=True)
+    weekday_hour = weekday_hour.sort_values(["day", "hour"])
+    weekday_hour["day"] = weekday_hour["day"].astype(str)
+    weekday_hour["avg_orders_per_day"] = weekday_hour["orders"] / (days / 7)
+
     return {
         "monthly": monthly.round(2),
         "outlet_monthly": outlet_monthly.round(2),
@@ -156,6 +191,9 @@ def build_aggregates(df: pd.DataFrame) -> dict[str, pd.DataFrame]:
         "payment_monthly": mix("payment").round(2),
         "weekday": weekday.round(2),
         "hourly": hour.round(2),
+        "daily": daily.round(2),
+        "weekday_hour": weekday_hour.round(2),
+        "outlet_channel_monthly": outlet_channel_monthly.round(2),
     }
 
 
@@ -185,7 +223,9 @@ def write_excel_aggregates(aggregates: dict[str, pd.DataFrame], path: str) -> st
     navy = PatternFill("solid", fgColor="0F2A44")
     titles = {"monthly": "Monthly KPI", "outlet_monthly": "Outlet Monthly",
               "channel_monthly": "Channel Mix", "payment_monthly": "Payment Mix",
-              "weekday": "Weekday", "hourly": "Hourly"}
+              "weekday": "Weekday", "hourly": "Hourly", "daily": "Daily",
+              "weekday_hour": "Weekday x Hour",
+              "outlet_channel_monthly": "Outlet x Channel"}
     for name, frame in aggregates.items():
         ws = wb.create_sheet(titles.get(name, name)[:31])
         ws.append(list(frame.columns))
