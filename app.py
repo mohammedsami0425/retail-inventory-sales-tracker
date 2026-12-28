@@ -37,7 +37,7 @@ MONTH_LABEL = {"2026-01": "Jan", "2026-02": "Feb", "2026-03": "Mar",
 
 st.set_page_config(page_title="Retail Sales Analytics Tracker",
                    page_icon="◈", layout="wide",
-                   initial_sidebar_state="expanded")
+                   initial_sidebar_state="auto")
 
 st.markdown("""
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -139,6 +139,43 @@ st.markdown("""
   .pill.navy { background: #E4EBFA; color: #0B1F4A; }
   .pill.grey { background: #EEF2F8; color: #52637D; }
   .foot { color: #8494AD; font-size: 12px; text-align: center; margin-top: 34px; line-height: 1.7; }
+
+  /* ---- mobile / small screens ---- */
+  html, body { overflow-x: hidden !important; max-width: 100vw; }
+  img, svg, canvas { max-width: 100%; }
+  [data-testid="stPlotlyChart"], .js-plotly-plot { max-width: 100% !important; overflow: hidden; }
+  @media (max-width: 820px) {
+    .block-container { padding: .7rem .7rem 2rem .7rem !important; max-width: 100vw !important; }
+    [data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; gap: .6rem !important; }
+    [data-testid="stColumn"] { flex: 1 1 100% !important; width: 100% !important; min-width: 100% !important; }
+    [data-testid="stColumn"]:has(.kpi), [data-testid="stColumn"]:has(.insight) {
+      flex: 1 1 46% !important; width: 46% !important; min-width: 46% !important; }
+    .hero { padding: 18px 16px 16px 16px; border-radius: 16px; margin-bottom: 12px; }
+    .hero h1 { font-size: 23px; }
+    .hero .sub { font-size: 13px; }
+    .hero .badges { margin-top: 10px; gap: 6px; }
+    .badge { font-size: 11px; padding: 4px 9px; }
+    .kpi { height: auto; min-height: 118px; padding: 12px 12px 8px 12px; border-radius: 14px; }
+    .kpi .value { font-size: 21px; }
+    .kpi .label { font-size: 10px; }
+    .insight { height: auto; min-height: 104px; padding: 12px 13px; }
+    .insight .head { font-size: 14.5px; }
+    .sec { margin: 18px 0 2px 0; } .sec h2 { font-size: 17px; }
+    .sec-sub { font-size: 12px; }
+    .card-title { font-size: 14px; }
+    table.bi { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      white-space: nowrap; font-size: 12px; max-width: 100%; }
+    table.bi th, table.bi td { padding: 7px 9px; }
+    [data-testid="stSidebar"] { min-width: 240px !important; max-width: 82vw !important; }
+    [data-testid="stVerticalBlockBorderWrapper"] { border-radius: 14px !important; padding: 4px 6px 0 6px; }
+    .stMarkdown p { font-size: 13.5px; }
+  }
+  @media (max-width: 420px) {
+    [data-testid="stColumn"]:has(.kpi), [data-testid="stColumn"]:has(.insight) {
+      flex: 1 1 46% !important; width: 46% !important; min-width: 46% !important; }
+    .kpi .value { font-size: 19px; }
+    .hero h1 { font-size: 21px; }
+  }
 </style>
 """, unsafe_allow_html=True)
 
@@ -201,7 +238,7 @@ def style_fig(fig, height=340, legend=True):
         hoverlabel=dict(bgcolor=NAVY, font=dict(color="#fff", family="Inter")),
         legend=dict(orientation="h", y=1.14, x=0, font=dict(size=11.5))
         if legend else dict(visible=False),
-        bargap=0.32)
+        bargap=0.32, dragmode=False)
     fig.update_xaxes(showgrid=False, linecolor=GRID,
                      tickfont=dict(color=MUTED, size=11.5))
     fig.update_yaxes(gridcolor=GRID, zeroline=False,
