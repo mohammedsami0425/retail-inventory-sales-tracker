@@ -98,7 +98,9 @@ st.markdown("""
   .badge b { color: #FFC400; }
   .kpi { background: #fff; border: 1px solid #E6EAF2; border-radius: 18px;
     padding: 16px 18px 12px 18px; box-shadow: 0 6px 24px rgba(11,31,74,.06);
-    height: 172px; box-sizing: border-box; }
+    height: auto; min-height: 172px; box-sizing: border-box;
+    overflow: visible; overflow-wrap: break-word; word-break: normal;
+    margin-bottom: 12px; }
   .kpi .label { font-size: 11px; font-weight: 800; letter-spacing: .12em;
     text-transform: uppercase; color: #6B7A90; }
   .kpi .value { font-size: 30px; font-weight: 900; color: #0B1F4A;
@@ -109,8 +111,11 @@ st.markdown("""
   .kpi .ctx { font-size: 11.5px; color: #6B7A90; font-weight: 500; }
   .kpi svg { display: block; margin-top: 6px; }
   .insight { background: #fff; border: 1px solid #E6EAF2; border-left: 5px solid #FFC400;
-    border-radius: 16px; padding: 15px 18px; height: 128px; box-sizing: border-box;
+    border-radius: 16px; padding: 15px 18px; height: auto; min-height: 128px;
+    box-sizing: border-box; overflow: visible;
+    overflow-wrap: break-word; word-break: normal; margin-bottom: 12px;
     box-shadow: 0 6px 24px rgba(11,31,74,.05); }
+  .insight-tall { min-height: 214px; }
   .insight .tag { font-size: 10.5px; font-weight: 800; letter-spacing: .13em;
     text-transform: uppercase; color: #B98A00; }
   .insight .head { font-size: 16.5px; font-weight: 800; color: #0B1F4A;
@@ -146,20 +151,31 @@ st.markdown("""
   [data-testid="stPlotlyChart"], .js-plotly-plot { max-width: 100% !important; overflow: hidden; }
   @media (max-width: 820px) {
     .block-container { padding: .7rem .7rem 2rem .7rem !important; max-width: 100vw !important; }
-    [data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; gap: .6rem !important; }
-    [data-testid="stColumn"] { flex: 1 1 100% !important; width: 100% !important; min-width: 100% !important; }
-    [data-testid="stColumn"]:has(.kpi), [data-testid="stColumn"]:has(.insight) {
+    [data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; gap: .6rem !important;
+      align-items: flex-start !important; height: auto !important; }
+    [data-testid="stColumn"] { flex: 1 1 100% !important; width: 100% !important;
+      min-width: 100% !important; height: auto !important; align-self: flex-start !important; }
+    [data-testid="stColumn"]:has(.kpi) {
       flex: 1 1 46% !important; width: 46% !important; min-width: 46% !important; }
+    [data-testid="stColumn"]:has(.insight) {
+      flex: 1 1 100% !important; width: 100% !important; min-width: 100% !important; }
+    [data-testid="stElementContainer"], [data-testid="stMarkdownContainer"] {
+      height: auto !important; overflow: visible !important; }
     .hero { padding: 18px 16px 16px 16px; border-radius: 16px; margin-bottom: 12px; }
     .hero h1 { font-size: 23px; }
     .hero .sub { font-size: 13px; }
     .hero .badges { margin-top: 10px; gap: 6px; }
     .badge { font-size: 11px; padding: 4px 9px; }
-    .kpi { height: auto; min-height: 118px; padding: 12px 12px 8px 12px; border-radius: 14px; }
-    .kpi .value { font-size: 21px; }
+    .kpi { height: auto !important; min-height: 0 !important; max-height: none !important;
+      overflow: visible !important; margin-bottom: 10px;
+      padding: 12px 12px 8px 12px; border-radius: 14px; }
+    .kpi .value { font-size: 21px; overflow-wrap: break-word; }
     .kpi .label { font-size: 10px; }
-    .insight { height: auto; min-height: 104px; padding: 12px 13px; }
-    .insight .head { font-size: 14.5px; }
+    .insight, .insight-tall { height: auto !important; min-height: 0 !important;
+      max-height: none !important; overflow: visible !important;
+      margin-bottom: 10px; padding: 14px 15px; }
+    .insight .head { font-size: 15.5px; overflow-wrap: break-word; }
+    .insight .proof { font-size: 13px; line-height: 1.55; overflow-wrap: break-word; }
     .sec { margin: 18px 0 2px 0; } .sec h2 { font-size: 17px; }
     .sec-sub { font-size: 12px; }
     .card-title { font-size: 14px; }
@@ -170,9 +186,11 @@ st.markdown("""
     [data-testid="stVerticalBlockBorderWrapper"] { border-radius: 14px !important; padding: 4px 6px 0 6px; }
     .stMarkdown p { font-size: 13.5px; }
   }
-  @media (max-width: 420px) {
-    [data-testid="stColumn"]:has(.kpi), [data-testid="stColumn"]:has(.insight) {
+  @media (max-width: 480px) {
+    [data-testid="stColumn"]:has(.kpi) {
       flex: 1 1 46% !important; width: 46% !important; min-width: 46% !important; }
+    [data-testid="stColumn"]:has(.insight) {
+      flex: 1 1 100% !important; width: 100% !important; min-width: 100% !important; }
     .kpi .value { font-size: 19px; }
     .hero h1 { font-size: 21px; }
   }
@@ -1292,7 +1310,7 @@ for row_start in (0, 4):
     cols = st.columns(4)
     for col, (tag, head, proof, action) in zip(cols, ranked[row_start:row_start + 4]):
         col.markdown(
-            f'<div class="insight" style="height:214px">'
+            f'<div class="insight insight-tall">'
             f'<div class="tag">{tag}</div><div class="head">{head}</div>'
             f'<div class="proof">{proof}<br><b style="color:#0B1F4A">{action}</b></div></div>',
             unsafe_allow_html=True)
